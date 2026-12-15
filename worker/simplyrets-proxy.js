@@ -63,7 +63,7 @@ export default {
           Accept: 'application/json',
         },
       });
-      const headers = new Headers({ 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' });
+      const headers = new Headers({ 'Content-Type': 'application/json', 'Cache-Control': upstream.ok ? 'public, max-age=300' : 'no-store' });
       for (const h of ['X-Total-Count', 'X-SimplyRETS-Last-Update', 'Link']) {
         const v = upstream.headers.get(h);
         if (v) headers.set(h, h === 'Link' ? v.replaceAll('https://api.simplyrets.com', url.origin) : v);
