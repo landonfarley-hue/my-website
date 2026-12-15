@@ -146,6 +146,7 @@
         '<p class="idx-court">' + courtesy(l) + '</p>' +
         '<dl class="idx-facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (l.remarks ? '<h2>About this home</h2><p class="idx-remarks">' + esc(l.remarks) + '</p>' : '') +
+        (l.disclaimer ? '<p class="idx-court" style="margin-top:18px">' + esc(l.disclaimer) + '</p>' : '') +
         '<div class="btn-row" style="margin-top:28px"><a class="btn" href="lets-talk.html?home=' + encodeURIComponent(title) + '">Schedule a Showing</a><a class="btn ghost" href="tel:+16052513116">Call (605) 251-3116</a></div>';
       var main = document.getElementById('idx-main');
       detail.addEventListener('click', function (e) {
