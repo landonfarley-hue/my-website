@@ -551,3 +551,33 @@ input,select,textarea{border-radius:4px;border-color:#C3CEE0}
 @media(max-width:700px){.page-hero .band.tband{aspect-ratio:780/480;max-height:none;background-image:url(images/banner-testimonials-m.jpg?v=1)}}
 .page-hero .band.rband{height:auto;aspect-ratio:1496/280;max-height:360px;background-image:url(images/banner-rentbuy.jpg?v=2);background-size:cover}
 @media(max-width:700px){.page-hero .band.rband{aspect-ratio:780/480;max-height:none;background-image:url(images/banner-rentbuy-m.jpg?v=2)}}
+
+/* ===== MLS listing search (idx.js) ===== */
+.idx-form{border:1px solid var(--sand);border-radius:8px;padding:8px 26px 26px;background:#fff;box-shadow:0 12px 32px -22px rgba(10,31,68,.35);margin-bottom:26px}
+.idx-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
+.idx-wide{grid-column:span 2}
+.idx-actions{margin-top:22px}
+.idx-status{color:var(--ink-soft);margin:6px 0 22px;min-height:1.4em}
+.idx-card .addr{line-height:1.45}
+.idx-court{font-size:.78rem;color:var(--ink-soft);margin-top:10px;line-height:1.4}
+.idx-pager{justify-content:center;margin-top:34px}
+.idx-pager[hidden],.idx-form[hidden]{display:none}
+.idx-disclaimer{font-size:.8rem;line-height:1.5;color:var(--ink-soft);margin-top:34px;border-top:1px solid var(--sand);padding-top:18px}
+.idx-demo{background:#FFF7E3;border:1px solid var(--gold);padding:10px 14px;margin-bottom:18px;font-size:.9rem}
+.idx-detail-sec{padding-top:40px}
+.idx-back{display:inline-block;margin-bottom:18px;color:var(--gold-deep);font-family:var(--sans);font-size:.9rem}
+.idx-gallery img#idx-main{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--sand)}
+.idx-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:6px}
+.idx-thumbs button{flex:0 0 auto;border:0;padding:0;background:none;cursor:pointer}
+.idx-thumbs img{width:96px;height:68px;object-fit:cover;border-radius:4px;display:block}
+.idx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:28px}
+.idx-head h1{font-size:2rem;margin:0}
+.idx-head p{margin:4px 0 0;color:var(--ink-soft)}
+.idx-price{font-family:var(--serif-display);font-size:2rem;color:var(--navy)}
+.idx-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--sand);border:1px solid var(--sand);margin:26px 0}
+.idx-facts div{background:#fff;padding:14px 16px}
+.idx-facts dt{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.idx-facts dd{margin:4px 0 0;font-weight:500}
+.idx-remarks{white-space:pre-line;max-width:75ch}
+@media(max-width:900px){.idx-fields,.idx-facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.idx-fields{grid-template-columns:1fr}.idx-wide{grid-column:auto}.idx-facts{grid-template-columns:1fr 1fr}}
