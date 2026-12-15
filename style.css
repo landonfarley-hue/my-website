@@ -52,7 +52,7 @@ em.script{font-style:italic;color:var(--gold-deep)}
 .nav .cta:hover,.nav .cta[aria-current="page"]{background:var(--gold);color:var(--navy)}
 .menu-btn{display:none;background:none;border:1px solid var(--gold);padding:9px 13px;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;cursor:pointer;color:var(--ink)}
 
-@media(max-width:1080px){
+@media(max-width:1200px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);flex-direction:column;gap:0;border-bottom:1px solid var(--gold);padding:8px 24px 20px;align-items:stretch}
   .nav.open{display:flex}
@@ -414,7 +414,7 @@ textarea{min-height:130px;resize:vertical}
 .nav .sub a{display:block;padding:12px 20px;border:0;white-space:nowrap}
 .nav .sub a:hover,.nav .sub a[aria-current="page"]{background:var(--cream-2);color:var(--gold-deep)}
 .nav .phone a{letter-spacing:.1em;font-size:.8rem;color:var(--ink)}
-@media(max-width:1080px){
+@media(max-width:1200px){
   .nav .sub-btn{display:block;width:100%;text-align:left;padding:16px 0 6px;border:0;color:var(--gold-deep);pointer-events:none}
   .nav .sub-btn:after{display:none}
   .nav .sub{display:block;position:static;min-width:0;margin:0;border:0;box-shadow:none;padding:0 0 8px 14px;background:transparent}
