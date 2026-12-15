@@ -728,3 +728,9 @@ body.idx-noscroll{overflow:hidden}
 .idx-bar{z-index:20}.idx-mapcol{z-index:1}
 .idx-popopen .idx-bar{z-index:3000}.idx-popopen .idx-viewtoggle{display:none}
 @media(max-width:860px){.idx-popopen:before{content:"";position:fixed;inset:0;background:rgba(10,31,68,.35);z-index:2900}}
+
+/* Homepage drone video: background only, no controls, no border */
+.hero-img{position:relative;overflow:hidden;background-image:url(images/hero-drone-poster.jpg)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;outline:0;pointer-events:none;background:transparent;opacity:0;transition:opacity .6s ease}
+.hero-video.on{opacity:1}
+.hero-video::-webkit-media-controls,.hero-video::-webkit-media-controls-panel,.hero-video::-webkit-media-controls-play-button,.hero-video::-webkit-media-controls-start-playback-button,.hero-video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}

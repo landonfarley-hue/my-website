@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261114f">
-<link rel="preload" as="image" href="images/hero.jpg">
+<link rel="stylesheet" href="style.css?v=20261214f">
+<link rel="preload" as="image" href="images/hero-drone-poster.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Landon Farley Real Estate", "description": "Sioux Falls, SD real estate agent helping buyers and sellers with trusted, client-centered service. Part of a team, so someone is always available.", "telephone": "+1-605-251-3116", "email": "LandonFarley@kw.com", "address": {"@type": "PostalAddress", "addressLocality": "Sioux Falls", "addressRegion": "SD", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Sioux Falls"}, {"@type": "City", "name": "Brandon"}, {"@type": "City", "name": "Harrisburg"}, {"@type": "City", "name": "Tea"}, {"@type": "City", "name": "Lennox"}, {"@type": "City", "name": "Hartford"}, {"@type": "City", "name": "Dell Rapids"}], "parentOrganization": {"@type": "Organization", "name": "Keller Williams Sioux Falls"}, "sameAs": ["https://www.facebook.com/LandonFarleyKW"], "knowsAbout": ["Sioux Falls real estate", "Buying a home", "Selling a home", "Off-market real estate", "Home valuation"], "url": "https://discoversiouxfallshomes.com/", "image": "https://discoversiouxfallshomes.com/images/landon.jpg"}</script>
 </head>
 <body>
@@ -39,7 +39,22 @@
 </header>
 <main id="main">
 <section class="hero">
-  <div class="hero-img" role="img" aria-label="Bright, modern living room and kitchen with hillside views"></div>
+  <div class="hero-img" role="img" aria-label="Falls Park in Sioux Falls at sunset">
+    <video class="hero-video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" poster="images/hero-drone-poster.jpg"></video>
+  </div>
+  <script>
+  (function () {
+    var v = document.querySelector('.hero-video'); if (!v) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (reduce || save) { v.remove(); return; }
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+    v.src = 'videos/hero-drone.mp4';
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.remove(); }); // autoplay blocked (e.g. low-power mode): keep the still photo, never a play button
+  })();
+  </script>
   <div class="hero-card">
     <h1>Landon Farley<span class="sub">Sioux Falls Real Estate Agent</span></h1>
     <div class="divider"><i></i></div>
