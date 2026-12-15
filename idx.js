@@ -17,8 +17,9 @@
   function bathsOf(p) { var t = (p.bathsFull || 0) + (p.bathsThreeQuarter || 0) + (p.bathsHalf || 0) * 0.5; return t || (p.bathrooms ? Number(p.bathrooms) : ''); }
   // MLS street names repeat the suffix ("S Bounty Pl Place"): keep the short form.
   var SUF = { Pl: 'Place', Ave: 'Avenue', Ln: 'Lane', St: 'Street', Dr: 'Drive', Cir: 'Circle', Ct: 'Court', Rd: 'Road', Blvd: 'Boulevard', Trl: 'Trail', Ter: 'Terrace', Pkwy: 'Parkway', Cv: 'Cove', Hwy: 'Highway', Way: 'Way', Pt: 'Point', Sq: 'Square', Xing: 'Crossing', Pass: 'Pass', Run: 'Run', Loop: 'Loop', Aly: 'Alley', Bnd: 'Bend', Crk: 'Creek', Hl: 'Hill', Hts: 'Heights', Lk: 'Lake', Pk: 'Park', Rdg: 'Ridge', Vw: 'View', Walk: 'Walk', Row: 'Row' };
+  var SUF_RE = new RegExp('\\b(' + Object.keys(SUF).join('|') + ')\\s+([A-Z][a-z]+)\\b', 'g');
   function street(s) {
-    return String(s || '').replace(/\b([A-Z][a-z]{1,4})\s+([A-Z][a-z]+)\b/g, function (m, a, b) { return SUF[a] && SUF[a] === b ? a : m; });
+    return String(s || '').replace(SUF_RE, function (m, a, b) { return SUF[a] === b ? a : m; });
   }
   function addr(l) {
     var a = l.address || {};
