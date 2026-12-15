@@ -1,3 +1,11 @@
+/* Clean addresses: show /about instead of about.html in the address bar */
+(function () {
+  var p = location.pathname;
+  if (/\.html$/.test(p) && window.history && history.replaceState) {
+    p = p.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    history.replaceState(null, '', (p || '/') + location.search + location.hash);
+  }
+})();
 // Landon Farley Real Estate — site scripts
 
 /* ============ CONTACT FORM SETUP (one-time) ============
@@ -366,13 +374,13 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       shown.forEach(function (v) {
         var card = el('article', 'vendor');
         card.appendChild(el('span', 'tag', v.category));
-        var h3 = el('h3', ''); h3.appendChild(vLink('vendor.html?v=' + encodeURIComponent(vSlug(v)), v.name)); card.appendChild(h3);
+        var h3 = el('h3', ''); h3.appendChild(vLink('/vendor?v=' + encodeURIComponent(vSlug(v)), v.name)); card.appendChild(h3);
         if (v.rating) card.appendChild(el('p', 'vrating', vStars(v.rating) + ' ' + Number(v.rating).toFixed(1) + (v.reviewCount ? ' \u00b7 ' + v.reviewCount + (v.ratingSource ? ' ' + v.ratingSource : '') + ' reviews' : '')));
         if (v.services) card.appendChild(el('p', '', v.services));
         if (v.area) card.appendChild(el('p', '', v.area));
         if (v.note) card.appendChild(el('p', 'vnote', v.note));
         var links = el('div', 'vlinks');
-        links.appendChild(vLink('vendor.html?v=' + encodeURIComponent(vSlug(v)), 'View Profile', false, 'vp'));
+        links.appendChild(vLink('/vendor?v=' + encodeURIComponent(vSlug(v)), 'View Profile', false, 'vp'));
         if (v.phone) links.appendChild(link('tel:' + v.phone.replace(/[^0-9+]/g, ''), 'Call ' + v.phone));
         if (safeUrl(v.website)) links.appendChild(link(safeUrl(v.website), 'Website', true));
         if (v.email) links.appendChild(link('mailto:' + v.email, 'Email'));
@@ -427,10 +435,10 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var nf = vEl('div', 'wrap narrow');
       nf.appendChild(vEl('h1', '', 'We couldn’t find that business'));
       nf.appendChild(vEl('p', '', 'It may have been removed, or the link may be incomplete.'));
-      nf.appendChild(vLink('vendors.html', 'Back to the Vendor Directory', false, 'btn'));
+      nf.appendChild(vLink('/vendors', 'Back to the Vendor Directory', false, 'btn'));
       vprof.appendChild(nf);
     } else {
-      var pageUrl = 'https://discoversiouxfallshomes.com/vendor.html?v=' + encodeURIComponent(vSlug(vd));
+      var pageUrl = 'https://discoversiouxfallshomes.com/vendor?v=' + encodeURIComponent(vSlug(vd));
       var ttl = vd.name + ' | ' + vd.category + ' in Sioux Falls | Landon Farley';
       var desc = (vd.about || (vd.name + ': ' + (vd.services || vd.category) + ' in Sioux Falls, SD.')).slice(0, 300);
       document.title = ttl;
@@ -444,7 +452,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
 
       // header
       var head = vEl('header', 'vp-head wrap');
-      var crumbs = vEl('div', 'crumbs'); crumbs.appendChild(vLink('index.html', 'Home')); crumbs.appendChild(document.createTextNode(' / ')); crumbs.appendChild(vLink('vendors.html', 'Vendor Directory'));
+      var crumbs = vEl('div', 'crumbs'); crumbs.appendChild(vLink('/', 'Home')); crumbs.appendChild(document.createTextNode(' / ')); crumbs.appendChild(vLink('/vendors', 'Vendor Directory'));
       head.appendChild(crumbs);
       head.appendChild(vEl('span', 'eyebrow', vd.category));
       head.appendChild(vEl('h1', '', vd.name));
@@ -521,7 +529,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       card.appendChild(facts);
       var ask = vEl('div', 'vp-ask');
       ask.appendChild(vEl('p', '', 'Want my take, or need a different kind of pro?'));
-      ask.appendChild(vLink('vendors.html?ask=' + encodeURIComponent(vd.category) + '&for=' + encodeURIComponent(vd.name) + '#vendor-request', 'Ask Landon', false, 'btn ghost'));
+      ask.appendChild(vLink('/vendors?ask=' + encodeURIComponent(vd.category) + '&for=' + encodeURIComponent(vd.name) + '#vendor-request', 'Ask Landon', false, 'btn ghost'));
       card.appendChild(ask);
       side.appendChild(card);
 
@@ -535,9 +543,9 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
         var g = vEl('div', 'grid g3');
         others.forEach(function (o) {
           var c = vEl('article', 'vendor'); c.appendChild(vEl('span', 'tag', o.category));
-          var h = vEl('h3'); h.appendChild(vLink('vendor.html?v=' + encodeURIComponent(vSlug(o)), o.name)); c.appendChild(h);
+          var h = vEl('h3'); h.appendChild(vLink('/vendor?v=' + encodeURIComponent(vSlug(o)), o.name)); c.appendChild(h);
           if (o.services) c.appendChild(vEl('p', '', o.services));
-          var l = vEl('div', 'vlinks'); l.appendChild(vLink('vendor.html?v=' + encodeURIComponent(vSlug(o)), 'View Profile', false, 'vp')); c.appendChild(l); g.appendChild(c);
+          var l = vEl('div', 'vlinks'); l.appendChild(vLink('/vendor?v=' + encodeURIComponent(vSlug(o)), 'View Profile', false, 'vp')); c.appendChild(l); g.appendChild(c);
         });
         w2.appendChild(g); sec.appendChild(w2); vprof.appendChild(sec);
       }
@@ -617,7 +625,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
     var empty = document.getElementById('listing-empty');
     if (empty) empty.style.display = 'none';
     grid.innerHTML = window.LISTINGS.map(function (l) {
-      return '<a class="listing reveal in" href="' + (l.link || 'lets-talk.html') + '">' +
+      return '<a class="listing reveal in" href="' + (l.link || '/lets-talk') + '">' +
         '<div class="ph" style="background-image:url(\'' + l.photo + '\')">' +
         (l.status ? '<span class="tagline">' + l.status + '</span>' : '') + '</div>' +
         '<div class="body"><div class="price">' + l.price + '</div>' +

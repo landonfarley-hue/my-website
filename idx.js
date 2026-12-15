@@ -44,7 +44,7 @@
     var photo = (l.photos && l.photos[0]) || 'images/banner-listings.jpg';
     var status = (l.mls && l.mls.status) || '';
     var meta = [p.bedrooms != null ? p.bedrooms + ' Bd' : '', baths(p) ? baths(p) + ' Ba' : '', p.area ? num(p.area) + ' Sq Ft' : ''].filter(Boolean).join(' &middot; ');
-    return '<a class="listing idx-card" href="listing.html?id=' + encodeURIComponent(l.mlsId) + (DEMO ? '&demo=1' : '') + '">' +
+    return '<a class="listing idx-card" href="/listing?id=' + encodeURIComponent(l.mlsId) + (DEMO ? '&demo=1' : '') + '">' +
       '<div class="ph" style="background-image:url(\'' + esc(photo).replace(/'/g, '%27') + '\')">' + (status ? '<span class="tagline">' + esc(status) + '</span>' : '') + '</div>' +
       '<div class="body"><div class="price">' + money(l.listPrice) + '</div>' +
       '<div class="addr">' + (showAddress(l) ? esc(a.line) + '<br>' : '') + esc(a.city) + '</div>' +
@@ -119,7 +119,7 @@
     var id = params.get('id');
     var dDisc = document.getElementById('idx-disclaimer');
     if (!BASE || !id || !/^\d+$/.test(id)) {
-      detail.innerHTML = '<div class="empty"><h2>Listing not found</h2><p>This home may no longer be available.</p><a class="btn" href="listings.html">Back to search</a></div>';
+      detail.innerHTML = '<div class="empty"><h2>Listing not found</h2><p>This home may no longer be available.</p><a class="btn" href="/listings">Back to search</a></div>';
       return;
     }
     if (DEMO) document.getElementById('idx-demo').hidden = false;
@@ -139,7 +139,7 @@
         ['MLS #', l.listingId]
       ].filter(function (f) { return f[1] !== '' && f[1] != null; });
       detail.innerHTML =
-        '<a class="idx-back" href="listings.html' + (DEMO ? '?demo=1' : '') + '">&larr; Back to search</a>' +
+        '<a class="idx-back" href="/listings' + (DEMO ? '?demo=1' : '') + '">&larr; Back to search</a>' +
         (photos.length ? '<div class="idx-gallery"><img id="idx-main" src="' + esc(photos[0]) + '" alt="Photo 1 of ' + esc(title) + '">' +
           (photos.length > 1 ? '<div class="idx-thumbs">' + photos.map(function (src, i) { return '<button type="button" data-i="' + i + '" aria-label="Show photo ' + (i + 1) + '"><img loading="lazy" src="' + esc(src) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' : '') +
         '<div class="idx-head"><div><h1>' + (showAddress(l) ? esc(a.line) : 'Address available on request') + '</h1><p>' + esc(a.city) + '</p></div><div class="idx-price">' + money(l.listPrice) + '</div></div>' +
@@ -147,7 +147,7 @@
         '<dl class="idx-facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (l.remarks ? '<h2>About this home</h2><p class="idx-remarks">' + esc(l.remarks) + '</p>' : '') +
         (l.disclaimer ? '<p class="idx-court" style="margin-top:18px">' + esc(l.disclaimer) + '</p>' : '') +
-        '<div class="btn-row" style="margin-top:28px"><a class="btn" href="lets-talk.html?home=' + encodeURIComponent(title) + '">Schedule a Showing</a><a class="btn ghost" href="tel:+16052513116">Call (605) 251-3116</a></div>';
+        '<div class="btn-row" style="margin-top:28px"><a class="btn" href="/lets-talk?home=' + encodeURIComponent(title) + '">Schedule a Showing</a><a class="btn ghost" href="tel:+16052513116">Call (605) 251-3116</a></div>';
       var main = document.getElementById('idx-main');
       detail.addEventListener('click', function (e) {
         var b = e.target.closest('[data-i]'); if (!b) return;
@@ -155,7 +155,7 @@
       });
       setDisclaimer(dDisc, r.updated);
     }).catch(function () {
-      detail.innerHTML = '<div class="empty"><h2>Listing not available</h2><p>This home may have sold or been taken off the market.</p><a class="btn" href="listings.html">Back to search</a></div>';
+      detail.innerHTML = '<div class="empty"><h2>Listing not available</h2><p>This home may have sold or been taken off the market.</p><a class="btn" href="/listings">Back to search</a></div>';
     });
   }
 })();
