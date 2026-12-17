@@ -211,107 +211,80 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
   });
 
 
-  // Rent vs. buy calculator
+  // Rent vs. buy calculator: monthly cost to own minus equity built, compared with rent
   document.querySelectorAll('[data-rvb]').forEach(function (c) {
     var f = function (n) { return c.querySelector('[name="' + n + '"]'); };
     var out = function (n) { return c.querySelector('[data-out="' + n + '"]'); };
+    var set = function (k, v) { var e = out(k); if (e) e.textContent = v; };
     var money = function (v) { return (v < 0 ? '-' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US'); };
-    var num = function (el) { var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; };
+    var num = function (el) { var v = el ? parseFloat(el.value) : 0; return isFinite(v) && v > 0 ? v : 0; };
 
     function model() {
       var price = num(f('price')), dpct = Math.min(num(f('downpct')), 100);
       var rate = num(f('rate')) / 1200, term = parseInt(f('term').value, 10) || 30, n = term * 12;
       var taxr = num(f('tax')) / 100, ins = num(f('ins')), maint = num(f('maint')) / 100;
-      var closing = num(f('closing')) / 100, sell = num(f('sell')) / 100;
-      var rent0 = num(f('rent')), rg = num(f('rentgrow')) / 100;
-      var ap = num(f('apprec')) / 100, ret = num(f('ret')) / 100;
-      var loan = price * (1 - dpct / 100);
+      var closing = price * num(f('closing')) / 100, sell = num(f('sell')) / 100;
+      var rent0 = num(f('rent')), rg = num(f('rentgrow')) / 100, ap = num(f('apprec')) / 100;
+      var down = price * dpct / 100, loan = price - down;
       var pi = loan === 0 ? 0 : (rate === 0 ? loan / n : loan * rate / (1 - Math.pow(1 + rate, -n)));
-      var upfront = price * dpct / 100 + price * closing;
-      var pmiOn = dpct < 20, bal = loan, cumBuy = 0, cumRent = 0, rows = [], own1 = 0;
+      var pmiOn = dpct < 20, bal = loan, cumOwn = 0, cumRent = 0, rows = [], own1 = 0;
       for (var m = 1; m <= 360; m++) {
-        var y = Math.floor((m - 1) / 12);
-        var val = price * Math.pow(1 + ap, y);
-        var pmi = (pmiOn && bal > price * 0.8) ? loan * 0.005 / 12 : 0;
-        var pay = 0;
-        if (m <= n) {
-          var intr = bal * rate, prin = Math.min(pi - intr, bal);
-          bal = Math.max(bal - prin, 0); pay = pi;
-        }
+        var y = Math.floor((m - 1) / 12), val = price * Math.pow(1 + ap, y);
+        var pmi = (pmiOn && bal > price * 0.8) ? loan * 0.005 / 12 : 0, pay = 0;
+        if (m <= n) { var intr = bal * rate, prin = Math.min(pi - intr, bal); bal = Math.max(bal - prin, 0); pay = pi; }
         var own = pay + pmi + val * taxr / 12 + ins / 12 * Math.pow(1 + ap, y) + val * maint / 12;
         if (m === 1) own1 = own;
-        cumBuy += own;
-        cumRent += rent0 * Math.pow(1 + rg, y);
+        cumOwn += own; cumRent += rent0 * Math.pow(1 + rg, y);
         if (m % 12 === 0) {
-          var yr = m / 12;
-          var valYr = price * Math.pow(1 + ap, yr);
-          var equity = valYr - bal, sellCost = valYr * sell;
-          var proceeds = equity - sellCost;
-          var opp = upfront * (Math.pow(1 + ret, yr) - 1);
-          var down = price * dpct / 100;
-          rows.push({ yr: yr, buy: upfront + cumBuy - proceeds + opp, rent: cumRent, upfront: upfront, paid: cumBuy, proceeds: proceeds, opp: opp,
-            value: valYr, equity: equity, gained: equity - down, principal: loan - bal, apprec: valYr - price, sellCost: sellCost });
+          var yr = m / 12, valYr = price * Math.pow(1 + ap, yr), equity = valYr - bal;
+          var cost = cumOwn + closing, gained = equity - down;
+          rows.push({ yr: yr, cost: cost, gained: gained, net: cost - gained, rent: cumRent, value: valYr, equity: equity,
+            principal: loan - bal, apprec: valYr - price, sellCost: valYr * sell });
         }
       }
-      return { price: price, rows: rows, own1: own1, rent1: rent0, down: price * dpct / 100 };
+      return { price: price, rows: rows, own1: own1 };
     }
 
     function calc() {
-      var yrs = Math.min(Math.max(Math.round(num(f('years'))) || 7, 1), 30);
+      var yrs = Math.min(Math.max(Math.round(num(f('years'))) || 7, 1), 30), months = yrs * 12;
       var mdl = model();
-      out('yrs').textContent = yrs;
+      ['yrs', 'yrs2', 'yrs3'].forEach(function (k) { set(k, yrs); });
       if (mdl.price <= 0) {
-        ['buy', 'rent', 'own1', 'equity', 'gained', 'value', 'principal', 'apprec', 'eqline', 'paidall', 'extras', 'mown', 'meq', 'mreal', 'mrent', 'mextra', 'mall', 'onetime'].forEach(function (k) { out(k).textContent = '—'; });
-        out('verdict').textContent = 'Enter a home price to compare.';
-        out('be').textContent = ''; out('rows').innerHTML = '';
+        ['mown', 'meq', 'mreal', 'mrent', 'paidall', 'gained', 'buy', 'rent', 'value', 'apprec', 'principal', 'equity', 'own1'].forEach(function (k) { set(k, '—'); });
+        set('verdict', 'Enter a home price to compare.'); set('be', ''); set('sellnote', ''); out('rows').innerHTML = '';
         return;
       }
-      var r = mdl.rows[yrs - 1], months = yrs * 12;
-      var closingCost = r.upfront - mdl.down, paidAll = r.paid + closingCost;
-      var extras = r.sellCost + r.opp;
-      var set = function (k, v) { out(k).textContent = v; };
-      set('yrs2', yrs);
-      set('yrs3', yrs);
-      set('paidall', money(paidAll));
-      set('gained', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained)));
-      set('extras', '+' + money(extras));
-      set('buy', money(r.buy));
-      set('rent', money(r.rent));
-      set('mown', money(paidAll / months));
+      var r = mdl.rows[yrs - 1];
+      set('mown', money(r.cost / months));
       set('meq', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained) / months));
-      set('mreal', money((paidAll - r.gained) / months));
+      set('mreal', money(r.net / months));
       set('mrent', money(r.rent / months));
-      set('mextra', '+' + money(extras / months));
-      set('mall', money(r.buy / months));
-      set('own1', money(mdl.own1));
-      set('equity', money(r.equity));
-      set('value', money(r.value));
-      set('principal', money(r.principal));
-      set('apprec', money(r.apprec));
-      var r1 = mdl.rows[0];
-      set('onetime', 'Short stays cost more per month. About ' + money(closingCost + r1.sellCost) + ' in closing and selling costs is paid once, however long you stay, so a 1-year stay spreads it over 12 months and a ' + yrs + '-year stay spreads it over ' + months + '.');
-      set('eqline', 'You build about ' + money(r.gained) + ' in equity over ' + yrs + (yrs === 1 ? ' year' : ' years') + ', about ' + money(r.gained / months) + ' a month.');
-      var diff = r.rent - r.buy, base = Math.max(r.rent, 1);
-      if (Math.abs(diff) < base * 0.01) out('verdict').textContent = 'About even over ' + yrs + ' years';
-      else if (diff > 0) out('verdict').textContent = 'Buying costs about ' + money(diff) + ' less';
-      else out('verdict').textContent = 'Renting costs about ' + money(-diff) + ' less';
+      set('paidall', money(r.cost));
+      set('gained', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained)));
+      set('buy', money(r.net));
+      set('rent', money(r.rent));
+      set('value', money(r.value)); set('apprec', money(r.apprec)); set('principal', money(r.principal));
+      set('equity', money(r.equity)); set('own1', money(mdl.own1));
+
+      var diffMo = (r.rent - r.net) / months, diff = r.rent - r.net;
+      if (Math.abs(diff) < Math.max(r.rent, 1) * 0.01) set('verdict', 'About even over ' + yrs + ' years');
+      else if (diff > 0) set('verdict', 'Buying costs about ' + money(diffMo) + ' less a month');
+      else set('verdict', 'Renting costs about ' + money(-diffMo) + ' less a month');
 
       var lastWorse = 0;
-      mdl.rows.forEach(function (x) { if (x.buy >= x.rent) lastWorse = x.yr; });
-      out('be').textContent = lastWorse >= 30 ? 'With these numbers, buying does not catch up with renting within 30 years.'
-        : (lastWorse === 0 ? 'Buying costs less than renting from the first year.' : 'Break-even: buying starts costing less than renting in year ' + (lastWorse + 1) + '.');
+      mdl.rows.forEach(function (x) { if (x.net >= x.rent) lastWorse = x.yr; });
+      set('be', (diff > 0 ? 'That adds up to about ' + money(diff) + ' over ' + yrs + ' years. ' : (diff < 0 ? 'That adds up to about ' + money(-diff) + ' over ' + yrs + ' years. ' : '')) +
+        (lastWorse >= 30 ? 'With these numbers, buying does not catch up with renting within 30 years.'
+          : (lastWorse === 0 ? 'Buying costs less than renting from the first year.' : 'Buying starts costing less than renting in year ' + (lastWorse + 1) + '.')));
+      set('sellnote', r.sellCost > 0 ? 'If you sell after ' + yrs + (yrs === 1 ? ' year' : ' years') + ', agent and closing costs of about ' + money(r.sellCost) + ' come out of your equity, about ' + money(r.sellCost / months) + ' a month. That isn\u2019t in the numbers above.' : '');
 
       out('rows').innerHTML = [1, 3, 5, 7, 10, 15, 30].map(function (y) {
-        var x = mdl.rows[y - 1], buyWins = x.buy < x.rent;
-        var mo = y * 12;
-        return '<tr><td>' + y + '</td><td>' + money(x.buy + x.gained) + '</td><td class="eq">-' + money(x.gained) + '</td><td class="net">' + money(x.buy) + '<small>' + money(x.buy / mo) + '/mo</small></td><td>' + money(x.rent) + '<small>' + money(x.rent / mo) + '/mo</small></td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
+        var x = mdl.rows[y - 1], mo = y * 12;
+        return '<tr><td>' + y + '</td><td>' + money(x.cost) + '<small>' + money(x.cost / mo) + '/mo</small></td><td class="eq">-' + money(x.gained) + '<small>-' + money(x.gained / mo) + '/mo</small></td><td class="net">' + money(x.net) + '<small>' + money(x.net / mo) + '/mo</small></td><td>' + money(x.rent) + '<small>' + money(x.rent / mo) + '/mo</small></td><td class="win">' + (x.net < x.rent ? 'Buy' : 'Rent') + '</td></tr>';
       }).join('');
     }
 
-    c.querySelectorAll('input, select').forEach(function (el) {
-      el.addEventListener('input', calc);
-      el.addEventListener('change', calc);
-    });
+    c.querySelectorAll('input, select').forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
     calc();
   });
 

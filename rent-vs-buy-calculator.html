@@ -50,7 +50,7 @@
       <span class="eyebrow">Rent vs. buy</span>
       <h2 style="margin-top:12px">Which costs less over time?</h2>
       <div class="divider"><i></i></div>
-      <p>Compare the full cost of buying a home against renting, including the equity you build and the money you get back when you sell. Change any number to match your situation.</p>
+      <p>Compare the full cost of buying a home against renting, minus the equity you build each month. Change any number to match your situation.</p>
     </div>
     <div class="calc reveal" data-rvb>
       <form class="calc-inputs" novalidate onsubmit="return false">
@@ -64,13 +64,12 @@
           <div><label for="r-ins">Home insurance ($ per year)</label><input id="r-ins" name="ins" type="number" inputmode="decimal" min="0" step="50" value="1800"></div>
           <div><label for="r-maint">Upkeep (% of value per year)</label><input id="r-maint" name="maint" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="1"></div>
           <div><label for="r-closing">Closing costs when buying (%)</label><input id="r-closing" name="closing" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="3"></div>
-          <div><label for="r-sell">Costs when selling (%)</label><input id="r-sell" name="sell" type="number" inputmode="decimal" min="0" max="15" step="0.25" value="6"></div>
+          <div><label for="r-sell">Costs if you sell (%)</label><input id="r-sell" name="sell" type="number" inputmode="decimal" min="0" max="15" step="0.25" value="6"></div>
           <p class="calc-group full">If you rent</p>
           <div><label for="r-rent">Monthly rent ($)</label><input id="r-rent" name="rent" type="number" inputmode="decimal" min="0" step="25" value="1800"></div>
           <div><label for="r-rentgrow">Rent increase (% per year)</label><input id="r-rentgrow" name="rentgrow" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="3"></div>
           <p class="calc-group full">Assumptions</p>
           <div><label for="r-apprec">Home value growth (% per year)</label><input id="r-apprec" name="apprec" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="3"></div>
-          <div><label for="r-ret">Return on savings (% per year)</label><input id="r-ret" name="ret" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="5"></div>
           <div class="full"><label for="r-years">How many years will you stay?</label><input id="r-years" name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="7"></div>
         </div>
         <p class="calc-hint">All numbers shown are examples. Rates, rents, taxes and home values change and vary by address, so use your own figures and check with a lender.</p>
@@ -79,24 +78,21 @@
         <span class="eyebrow">Over <span data-out="yrs">7</span> years</span>
         <div class="rvb-verdict" data-out="verdict" role="status" aria-live="polite" aria-atomic="true">&mdash;</div>
         <p class="rvb-be" data-out="be"></p>
-        <p class="rvb-eq" data-out="eqline"></p>
-        <p class="rvb-sub">Buying, over <span data-out="yrs2">7</span> years</p>
+        <p class="rvb-sub">Per month, averaged over <span data-out="yrs2">7</span> years</p>
         <ul class="calc-rows rvb-math">
-          <li><span>Everything you pay to own<small>Payments, taxes, insurance, upkeep and closing costs</small></span><b data-out="paidall">&mdash;</b></li>
-          <li class="eq-row"><span>Minus equity you build<small>Home value growth plus loan paid down</small></span><b data-out="gained">&mdash;</b></li>
-          <li><span>Plus selling costs and lost savings growth<small>Agent and closing costs when you sell, and what your down payment could have earned</small></span><b data-out="extras">&mdash;</b></li>
-          <li class="total-row"><span><i class="sw sw-pi"></i>Actual cost of buying (after equity)</span><b data-out="buy">&mdash;</b></li>
-          <li class="total-row"><span><i class="sw sw-ins"></i>Total cost of renting</span><b data-out="rent">&mdash;</b></li>
-        </ul>
-        <p class="rvb-sub">Per month, averaged over <span data-out="yrs3">7</span> years</p>
-        <ul class="calc-rows rvb-math">
-          <li><span>Monthly cost to own</span><b data-out="mown">&mdash;</b></li>
-          <li class="eq-row"><span>Minus equity built each month</span><b data-out="meq">&mdash;</b></li>
-          <li class="eq-row"><span>Monthly cost after equity</span><b data-out="mreal">&mdash;</b></li>
-          <li><span>Plus selling costs and lost savings growth, per month</span><b data-out="mextra">&mdash;</b></li>
-          <li class="total-row"><span><i class="sw sw-pi"></i>Actual monthly cost of owning</span><b data-out="mall">&mdash;</b></li>
+          <li><span>Monthly cost to own<small>Loan payment, taxes, insurance, upkeep and closing costs</small></span><b data-out="mown">&mdash;</b></li>
+          <li class="eq-row"><span>Minus equity you build each month<small>Loan paid down plus home value growth</small></span><b data-out="meq">&mdash;</b></li>
+          <li class="total-row"><span><i class="sw sw-pi"></i>Actual monthly cost of owning</span><b data-out="mreal">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-ins"></i>Monthly rent</span><b data-out="mrent">&mdash;</b></li>
         </ul>
+        <p class="rvb-sub">Total over <span data-out="yrs3">7</span> years</p>
+        <ul class="calc-rows rvb-math">
+          <li><span>Total cost to own</span><b data-out="paidall">&mdash;</b></li>
+          <li class="eq-row"><span>Minus equity you build</span><b data-out="gained">&mdash;</b></li>
+          <li class="total-row"><span><i class="sw sw-pi"></i>Actual cost of buying</span><b data-out="buy">&mdash;</b></li>
+          <li class="total-row"><span><i class="sw sw-ins"></i>Total rent</span><b data-out="rent">&mdash;</b></li>
+        </ul>
+        <p class="rvb-note" data-out="sellnote"></p>
         <details class="rvb-details">
           <summary>See the equity details</summary>
           <dl class="calc-facts">
@@ -109,10 +105,9 @@
         </details>
         <div class="rvb-table-wrap"><table class="rvb-table">
           <caption>Cost to own minus equity, compared with rent, by years stayed</caption>
-          <thead><tr><th scope="col">Years</th><th scope="col">Cost to own</th><th scope="col">Equity</th><th scope="col">Buy after equity</th><th scope="col">Rent</th><th scope="col">Cheaper</th></tr></thead>
+          <thead><tr><th scope="col">Years</th><th scope="col">Cost to own</th><th scope="col">Equity</th><th scope="col">After equity</th><th scope="col">Rent</th><th scope="col">Cheaper</th></tr></thead>
           <tbody data-out="rows"></tbody>
         </table></div>
-        <p class="rvb-note" data-out="onetime"></p>
         <a class="btn" href="/lets-talk">Talk to Landon About Buying</a>
         <p class="calc-disclaimer">This calculator gives estimates for education only and is not financial advice, a loan offer or a quote. It leaves out tax effects and assumes you keep the same housing choice for the whole period. Speak with a lender and a tax professional for exact figures.</p>
       </div>
@@ -128,11 +123,11 @@
       <div class="divider"><i></i></div>
     </div>
     <div class="article reveal" style="max-width:760px;margin:0 auto">
-      <p><strong>Buying:</strong> the calculator adds up everything you pay to own: closing costs, then every year&rsquo;s loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%). Your down payment isn&rsquo;t counted as a cost, because it stays yours as equity.</p>
-      <p><strong>Equity:</strong> part of what you pay comes back to you. Each payment pays down the loan, and the home usually grows in value. That equity is subtracted, so the actual cost of buying is what you pay minus what you build. For example, if owning costs $2,000 a month and you build $800 a month in equity, your actual cost is about $1,200 a month.</p>
-      <p><strong>Also counted:</strong> the costs of selling when you move, and the growth you could have earned by keeping your down payment and closing costs in savings instead.</p>
-      <p><strong>Renting:</strong> your total rent over the same years, with the yearly increase you choose.</p>
-      <p><strong>Break-even:</strong> the first year when buying costs less than renting, and stays that way. A short stay usually favors renting, because closing and selling costs take years to pay back.</p>
+      <p><strong>Monthly cost to own:</strong> your loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%), with your closing costs spread across the years you stay. Your down payment isn&rsquo;t counted as a cost, because it stays yours as equity.</p>
+      <p><strong>Minus equity:</strong> part of what you pay comes back to you. Each payment pays down the loan, and the home usually grows in value. For example, if owning costs $3,500 a month and you build $1,300 a month in equity, your actual cost is $2,200 a month. If rent is $2,300, buying comes out ahead.</p>
+      <p><strong>Renting:</strong> your rent over the same years, with the yearly increase you choose.</p>
+      <p><strong>Break-even:</strong> the first year when owning costs less than renting, after equity. Very short stays usually favor renting, because closing costs are spread over fewer months.</p>
+      <p><strong>Selling:</strong> if you sell, agent and closing costs come out of your equity. The calculator shows that amount separately so you can see it.</p>
       <p><strong>What it leaves out:</strong> tax deductions, what you would do with any monthly savings if one option is cheaper, and the things money can&rsquo;t measure, like stability, freedom to remodel, or flexibility to move.</p>
       <p>Thinking about buying? See <a href="/first-time-home-buyer-guide-sioux-falls">my first-time buyer guide</a>, check whether <a href="/give-me-5-down-payment-program-south-dakota">South Dakota&rsquo;s Give Me Five program</a> could help with your down payment, or use the <a href="/payment-calculator">monthly payment calculator</a>.</p>
     </div>
@@ -228,6 +223,6 @@ window.LISTINGS = [
 ];
 </script>
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
-<script src="script.js?v=20261216z"></script>
+<script src="script.js?v=20261216za"></script>
 </body>
 </html>
