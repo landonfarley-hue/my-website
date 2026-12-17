@@ -787,3 +787,18 @@ body.idx-noscroll{overflow:hidden}
 #subscribe .note{font-size:.72rem;line-height:1.45}
 @media(max-width:860px){#subscribe .subscribe{max-width:460px}}
 @media(max-width:620px){#subscribe{padding:48px 0}#subscribe .form{padding:22px 18px}#subscribe input:not(.hp),#subscribe select{font-size:16px}}
+
+/* ===== Area pages ===== */
+.facts{border:1px solid var(--gold);border-radius:8px;background:var(--cream);padding:28px 30px;box-shadow:0 12px 32px -22px rgba(10,31,68,.35)}
+.facts h3{margin-bottom:12px}
+.facts ul{list-style:none}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--sand);font-size:.94rem}
+.facts li:first-child{border-top:0}
+.facts b{font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);padding-top:4px}
+.faq{display:grid;gap:12px}
+.faq-item{border:1px solid var(--sand);border-radius:8px;background:#fff;padding:18px 22px}
+.faq-item summary{cursor:pointer;font-family:var(--serif-display);font-size:1.1rem;color:var(--ink);list-style-position:outside}
+.faq-item p{margin-top:10px;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.chip{display:inline-block;padding:10px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--ink);font-size:.9rem;background:#fff}
+.chip:hover{background:var(--cream)}

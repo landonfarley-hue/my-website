@@ -166,6 +166,13 @@ def main(spec_path):
         sm = sm.replace('</urlset>', f'  <url><loc>{url}</loc><lastmod>{P["date"]}</lastmod></url>\n</urlset>')
         sm = re.sub(r'(<loc>https://discoversiouxfallshomes.com/blog</loc><lastmod>)[^<]*', rf'\g<1>{P["date"]}', sm)
         wr('sitemap.xml', sm)
+    # keep the summary for AI search tools current
+    if os.path.exists(os.path.join(ROOT, 'llms.txt')):
+        lt = rd('llms.txt')
+        line = f'- [{plain(P["title"])}]({url})\n'
+        if url + ')' not in lt:
+            lt = lt.replace('## Guides\n\n', '## Guides\n\n' + line, 1)
+            wr('llms.txt', lt)
     print(f'published {slug}.html -> {url}')
 
 
