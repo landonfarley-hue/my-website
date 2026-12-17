@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216z">
+<link rel="stylesheet" href="style.css?v=20261216zf">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rent vs. Buy Calculator for Sioux Falls, SD", "description": "Is it cheaper to rent or buy in Sioux Falls? Compare the full cost of buying a home against renting over the years you plan to stay, and see your break-even point.", "url": "https://discoversiouxfallshomes.com/rent-vs-buy-calculator", "isPartOf": {"@type": "WebSite", "name": "Landon Farley Real Estate", "url": "https://discoversiouxfallshomes.com/"}, "author": {"@type": "Person", "name": "Landon Farley"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://discoversiouxfallshomes.com/"}, {"@type": "ListItem", "position": 2, "name": "Rent vs. Buy Calculator", "item": "https://discoversiouxfallshomes.com/rent-vs-buy-calculator"}]}</script>
@@ -68,6 +68,7 @@
           <div><label for="r-rentgrow">Rent increase (% per year)</label><input id="r-rentgrow" name="rentgrow" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="3"></div>
           <p class="calc-group full">Assumptions</p>
           <div><label for="r-apprec">Home value growth (% per year)</label><input id="r-apprec" name="apprec" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="3"></div>
+          <div><label for="r-ret">Savings interest (% per year)</label><input id="r-ret" name="ret" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="3"></div>
           <div class="full"><label for="r-years">How many years will you stay?</label><input id="r-years" name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="7"></div>
         </div>
         <p class="calc-hint">All numbers shown are examples. Rates, rents, taxes and home values change and vary by address, so use your own figures and check with a lender.</p>
@@ -84,15 +85,25 @@
         <ul class="calc-rows rvb-math">
           <li><span>Monthly cost to own<small>Principal and interest, property tax, insurance, PMI under 20% equity, and 1% upkeep</small></span><b data-out="mown">&mdash;</b></li>
           <li class="eq-row"><span>Minus equity you build each month<small>Loan paid down plus home value growth</small></span><b data-out="meq">&mdash;</b></li>
+          <li class="eq-row" data-row="mownint" hidden><span>Minus interest on money you save<small>Owning costs less than rent, so the difference earns interest</small></span><b data-out="mownint">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-pi"></i>Actual monthly cost of owning</span><b data-out="mreal">&mdash;</b></li>
-          <li class="total-row"><span><i class="sw sw-ins"></i>Monthly rent</span><b data-out="mrent">&mdash;</b></li>
+        </ul>
+        <ul class="calc-rows rvb-math rvb-rent">
+          <li><span>Monthly rent</span><b data-out="mrent">&mdash;</b></li>
+          <li class="eq-row" data-row="mrentint"><span>Minus interest on money you save<small>The down payment you keep, plus what renting saves each month, earning interest</small></span><b data-out="mrentint">&mdash;</b></li>
+          <li class="total-row"><span><i class="sw sw-ins"></i>Actual monthly cost of renting</span><b data-out="mrentnet">&mdash;</b></li>
         </ul>
         <p class="rvb-sub">Total over <span data-out="yrs3">7</span> years</p>
         <ul class="calc-rows rvb-math">
           <li><span>Total monthly costs to own</span><b data-out="monthlytotal">&mdash;</b></li>
           <li class="eq-row"><span>Minus equity you build</span><b data-out="gained">&mdash;</b></li>
+          <li class="eq-row" data-row="ownint" hidden><span>Minus interest on money you save</span><b data-out="ownint">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-pi"></i>Actual cost of buying</span><b data-out="buy">&mdash;</b></li>
-          <li class="total-row"><span><i class="sw sw-ins"></i>Total rent</span><b data-out="rent">&mdash;</b></li>
+        </ul>
+        <ul class="calc-rows rvb-math rvb-rent">
+          <li><span>Total rent</span><b data-out="rent">&mdash;</b></li>
+          <li class="eq-row" data-row="rentint"><span>Minus interest on money you save</span><b data-out="rentint">&mdash;</b></li>
+          <li class="total-row"><span><i class="sw sw-ins"></i>Actual cost of renting</span><b data-out="rentnet">&mdash;</b></li>
         </ul>
         <details class="rvb-details">
           <summary>See the equity details</summary>
@@ -105,8 +116,8 @@
           </dl>
         </details>
         <div class="rvb-table-wrap"><table class="rvb-table">
-          <caption>Cost to own minus equity, compared with rent, by years stayed</caption>
-          <thead><tr><th scope="col">Years</th><th scope="col">Cost to own</th><th scope="col">Equity</th><th scope="col">After equity</th><th scope="col">Rent</th><th scope="col">Cheaper</th></tr></thead>
+          <caption>Owning after equity, compared with renting after savings, by years stayed</caption>
+          <thead><tr><th scope="col">Years</th><th scope="col">Cost to own</th><th scope="col">Equity</th><th scope="col">After equity</th><th scope="col">Rent after savings</th><th scope="col">Cheaper</th></tr></thead>
           <tbody data-out="rows"></tbody>
         </table></div>
         <a class="btn" href="/lets-talk">Talk to Landon About Buying</a>
@@ -127,7 +138,7 @@
       <p><strong>Down payment:</strong> paid once when you buy. It isn&rsquo;t counted as a cost, because it stays yours as equity. Closing costs and the costs of selling later are left out, so the comparison is just the regular monthly payment against rent.</p>
       <p><strong>Monthly cost to own:</strong> your loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%).</p>
       <p><strong>Minus equity:</strong> part of what you pay comes back to you. Each payment pays down the loan, and the home usually grows in value. For example, if owning costs $3,500 a month and you build $1,300 a month in equity, your actual cost is $2,200 a month. If rent is $2,300, buying comes out ahead.</p>
-      <p><strong>Renting:</strong> your rent over the same years, with the yearly increase you choose.</p>
+      <p><strong>Renting:</strong> your rent over the same years, with the yearly increase you choose. A renter keeps the down payment in the bank, and when rent is cheaper than owning, saves the difference every month. That money earns the savings interest you set, and the interest is subtracted from the cost of renting. For example, if owning costs $3,000 a month and rent is $2,000, the renter banks $1,000 a month ($12,000 a year) and earns 3% on it. If owning is cheaper than rent, the owner saves the difference instead.</p>
       <p><strong>Break-even:</strong> the first year when owning costs less than renting, after equity.</p>
       <p><strong>What it leaves out:</strong> tax deductions, what you would do with any monthly savings if one option is cheaper, and the things money can&rsquo;t measure, like stability, freedom to remodel, or flexibility to move.</p>
       <p>Thinking about buying? See <a href="/first-time-home-buyer-guide-sioux-falls">my first-time buyer guide</a>, check whether <a href="/give-me-5-down-payment-program-south-dakota">South Dakota&rsquo;s Give Me Five program</a> could help with your down payment, or use the <a href="/payment-calculator">monthly payment calculator</a>.</p>
@@ -224,6 +235,6 @@ window.LISTINGS = [
 ];
 </script>
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
-<script src="script.js?v=20261216zd"></script>
+<script src="script.js?v=20261216zf"></script>
 </body>
 </html>

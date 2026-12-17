@@ -868,3 +868,6 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 
 .rvb-table td small{display:block;font-size:.75rem;font-weight:400;color:var(--ink-soft);margin-top:2px}
 .rvb-note{font-size:.85rem;color:var(--ink-soft);margin-top:10px;line-height:1.5}
+
+.rvb-rent{margin-top:14px}
+.calc-rows li[hidden]{display:none}

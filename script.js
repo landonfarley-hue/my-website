@@ -224,21 +224,25 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var rate = num(f('rate')) / 1200, term = parseInt(f('term').value, 10) || 30, n = term * 12;
       var tax = num(f('tax')), ins = num(f('ins')), maint = num(f('maint')) / 100;
       
-      var rent0 = num(f('rent')), rg = num(f('rentgrow')) / 100, ap = num(f('apprec')) / 100;
+      var rent0 = num(f('rent')), rg = num(f('rentgrow')) / 100, ap = num(f('apprec')) / 100, si = num(f('ret')) / 1200;
       var down = price * dpct / 100, loan = price - down;
       var pi = loan === 0 ? 0 : (rate === 0 ? loan / n : loan * rate / (1 - Math.pow(1 + rate, -n)));
       var pmiOn = dpct < 20, bal = loan, cumOwn = 0, cumRent = 0, rows = [], own1 = 0;
+      var rBank = down, rIn = 0, oBank = 0, oIn = 0;
       for (var m = 1; m <= 360; m++) {
         var y = Math.floor((m - 1) / 12), val = price * Math.pow(1 + ap, y);
         var pmi = (pmiOn && bal > price * 0.8) ? loan * 0.005 / 12 : 0, pay = 0;
         if (m <= n) { var intr = bal * rate, prin = Math.min(pi - intr, bal); bal = Math.max(bal - prin, 0); pay = pi; }
         var own = pay + pmi + tax / 12 * Math.pow(1 + ap, y) + ins / 12 * Math.pow(1 + ap, y) + val * maint / 12;
         if (m === 1) own1 = own;
-        cumOwn += own; cumRent += rent0 * Math.pow(1 + rg, y);
+        var rentM = rent0 * Math.pow(1 + rg, y);
+        cumOwn += own; cumRent += rentM;
+        rBank *= 1 + si; oBank *= 1 + si;
+        if (own > rentM) { rBank += own - rentM; rIn += own - rentM; } else { oBank += rentM - own; oIn += rentM - own; }
         if (m % 12 === 0) {
           var yr = m / 12, valYr = price * Math.pow(1 + ap, yr), equity = valYr - bal;
-          var cost = cumOwn, gained = equity - down;
-          rows.push({ yr: yr, monthly: cumOwn, cost: cost, gained: gained, net: cost - gained, rent: cumRent, value: valYr, equity: equity,
+          var cost = cumOwn, gained = equity - down, rentInt = rBank - down - rIn, ownInt = oBank - oIn;
+          rows.push({ yr: yr, monthly: cumOwn, cost: cost, gained: gained, ownInt: ownInt, rentInt: rentInt, net: cost - gained - ownInt, rentGross: cumRent, rent: cumRent - rentInt, value: valYr, equity: equity,
             principal: loan - bal, apprec: valYr - price });
         }
       }
@@ -250,7 +254,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var mdl = model();
       ['yrs', 'yrs2', 'yrs3'].forEach(function (k) { set(k, yrs); });
       if (mdl.price <= 0) {
-        ['down', 'monthlytotal', 'mown', 'meq', 'mreal', 'mrent', 'paidall', 'gained', 'buy', 'rent', 'value', 'apprec', 'principal', 'equity', 'own1'].forEach(function (k) { set(k, '—'); });
+        ['down', 'monthlytotal', 'mrentnet', 'rentnet', 'mownint', 'ownint', 'mrentint', 'rentint', 'mown', 'meq', 'mreal', 'mrent', 'paidall', 'gained', 'buy', 'rent', 'value', 'apprec', 'principal', 'equity', 'own1'].forEach(function (k) { set(k, '—'); });
         set('verdict', 'Enter a home price to compare.'); set('be', ''); out('rows').innerHTML = '';
         return;
       }
@@ -259,12 +263,20 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       set('monthlytotal', money(r.monthly));
       set('mown', money(r.monthly / months));
       set('meq', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained) / months));
-      set('mreal', money((r.monthly - r.gained) / months));
-      set('mrent', money(r.rent / months));
+      var neg = function (v) { return '-' + money(v); };
+      var showRow = function (k, on) { var e = c.querySelector('[data-row="' + k + '"]'); if (e) e.hidden = !on; };
+      showRow('mownint', r.ownInt >= 0.5); showRow('ownint', r.ownInt >= 0.5);
+      showRow('mrentint', r.rentInt >= 0.5); showRow('rentint', r.rentInt >= 0.5);
+      set('mownint', neg(r.ownInt / months)); set('ownint', neg(r.ownInt));
+      set('mrentint', neg(r.rentInt / months)); set('rentint', neg(r.rentInt));
+      set('mreal', money(r.net / months));
+      set('mrent', money(r.rentGross / months));
+      set('mrentnet', money(r.rent / months));
+      set('rentnet', money(r.rent));
       set('paidall', money(r.cost));
       set('gained', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained)));
       set('buy', money(r.net));
-      set('rent', money(r.rent));
+      set('rent', money(r.rentGross));
       set('value', money(r.value)); set('apprec', money(r.apprec)); set('principal', money(r.principal));
       set('equity', money(r.equity)); set('own1', money(mdl.own1));
 
