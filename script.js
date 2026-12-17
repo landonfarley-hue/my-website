@@ -300,7 +300,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
 
       out('rows').innerHTML = [1, 3, 5, 7, 10, 15, 30].map(function (y) {
         var x = mdl.rows[y - 1], buyWins = x.buy < x.rent;
-        return '<tr><td>' + y + '</td><td>' + money(x.gained) + '</td><td>' + money(x.buy) + '</td><td>' + money(x.rent) + '</td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
+        return '<tr><td>' + y + '</td><td>' + money(x.buy + x.gained) + '</td><td class="eq">-' + money(x.gained) + '</td><td class="net">' + money(x.buy) + '</td><td>' + money(x.rent) + '</td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
       }).join('');
     }
 

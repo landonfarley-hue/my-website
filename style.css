@@ -860,3 +860,8 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .mini-cta .eyebrow{font-size:.75rem}
 .mini-cta .btn{font-size:.9375rem;padding:11px 22px;white-space:nowrap;flex:none}
 @media(max-width:720px){.mini-cta .wrap{flex-direction:column;align-items:flex-start;gap:16px;margin:0 16px;padding:22px}}
+
+.rvb-table td.eq{color:#2E6B4F}
+.rvb-table td.net{font-weight:600;color:var(--navy)}
+.rvb-table th,.rvb-table td{padding-left:6px;padding-right:6px}
+.rvb-table{font-size:.86rem}
