@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216t">
+<link rel="stylesheet" href="style.css?v=20261216u">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://discoversiouxfallshomes.com/"}, {"@type": "ListItem", "position": 2, "name": "Sellers", "item": "https://discoversiouxfallshomes.com/sellers"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Home seller representation", "description": "Pricing, preparing, marketing and negotiating the sale of homes in Sioux Falls and nearby towns.", "serviceType": "Real estate", "provider": {"@id": "https://discoversiouxfallshomes.com/#business", "@type": "RealEstateAgent", "name": "Landon Farley Real Estate", "telephone": "+1-605-251-3116"}, "areaServed": [{"@type": "City", "name": "Sioux Falls, SD"}, {"@type": "City", "name": "Brandon, SD"}, {"@type": "City", "name": "Harrisburg, SD"}, {"@type": "City", "name": "Tea, SD"}, {"@type": "City", "name": "Lennox, SD"}, {"@type": "City", "name": "Hartford, SD"}, {"@type": "City", "name": "Dell Rapids, SD"}], "url": "https://discoversiouxfallshomes.com/sellers"}</script>
@@ -41,14 +41,10 @@
 <main id="main">
 <section class="page-hero">
   <div class="band" style="background-image:url(images/bath.jpg)" role="img" aria-label="Illustrated row of homes at night"></div>
-  <div class="title">
-    <h1>Selling Your Home in Sioux Falls</h1>
-    <div class="divider"><i></i></div>
-    <p>The right price, the right prep, and a plan that gets your home sold.</p>
-  </div>
+  <h1 class="sr-only">Selling Your Home in Sioux Falls</h1>
 </section>
 
-<section class="tint">
+<section>
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Start here</span>
@@ -56,16 +52,32 @@
       <div class="divider"><i></i></div>
       <p>What to know before you list.</p>
     </div>
-    <div class="grid g4">
+    <div class="buy-split">
+      <div class="grid g2">
       <a class="card reveal" href="/home-value"><h3>Free Home Valuation</h3><p>A real market analysis, not an online guess.</p><span class="more">Get My Value</span></a>
       <a class="card reveal" href="/sioux-falls-housing-market-fall-2026"><h3>Market Snapshot</h3><p>How the Sioux Falls market is moving right now.</p><span class="more">Read the Update</span></a>
       <a class="card reveal" href="/selling-your-home-in-a-sioux-falls-winter"><h3>Selling in Winter</h3><p>How to sell well when the weather turns cold.</p><span class="more">Read More</span></a>
       <a class="card reveal" href="/vendors"><h3>Vendor Directory</h3><p>Trusted local pros for repairs, cleaning and more.</p><span class="more">See Vendors</span></a>
+      </div>
+      <aside class="buy-process reveal" aria-labelledby="sp-h">
+        <span class="eyebrow">Start to close</span>
+        <h3 id="sp-h">The selling process</h3>
+        <p class="sub">What happens from our first conversation to the day you hand over the keys.</p>
+        <ol class="buy-steps">
+          <li><b>Talk with Landon</b><span>We go over your goals, your timeline and what you need from the sale.</span></li>
+          <li><b>Walk-through &amp; pricing</b><span>I see the home in person and build a price from recent sales near you.</span></li>
+          <li><b>Prep the home</b><span>Small repairs, cleaning and staging touches that help it show its best.</span></li>
+          <li><b>Photos &amp; launch</b><span>Professional photos and marketing, then your home goes live.</span></li>
+          <li><b>Showings &amp; offers</b><span>We review every offer together and negotiate the best terms.</span></li>
+          <li><b>Under contract</b><span>Inspection, appraisal and the buyer&rsquo;s loan. I keep it all on track.</span></li>
+          <li><b>Close &amp; hand over the keys</b><span>Sign the paperwork, the sale funds, and you&rsquo;re on to your next chapter.</span></li>
+        </ol>
+      </aside>
     </div>
   </div>
 </section>
 
-<section>
+<section class="tint">
   <div class="wrap split" style="align-items:start">
     <div class="rich reveal">
       <span class="eyebrow">Pricing</span>
@@ -85,22 +97,6 @@
         <li>Freshen curb appeal: lawn, entry and front door</li>
         <li>Gather records for updates, warranties and utilities</li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="tint">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">How selling works</span>
-      <h2 style="margin-top:12px">From listing to sold</h2>
-      <div class="divider"><i></i></div>
-    </div>
-    <div class="grid g4">
-      <div class="step reveal"><div class="num">01</div><h3>Listing Consult</h3><p>We walk the home and talk through your goals and timeline.</p></div>
-      <div class="step reveal"><div class="num">02</div><h3>Prep &amp; Price</h3><p>Get the home ready and set a price backed by the market.</p></div>
-      <div class="step reveal"><div class="num">03</div><h3>Market &amp; Show</h3><p>Professional photos, promotion and showings.</p></div>
-      <div class="step reveal"><div class="num">04</div><h3>Offers to Closing</h3><p>Negotiate the best terms and get you to the closing table.</p></div>
     </div>
   </div>
 </section>
@@ -160,6 +156,6 @@
 </footer>
 
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
-<script src="script.js?v=20261214c"></script>
+<script src="script.js?v=20261216u"></script>
 </body>
 </html>

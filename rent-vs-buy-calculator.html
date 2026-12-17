@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216t">
+<link rel="stylesheet" href="style.css?v=20261216u">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rent vs. Buy Calculator for Sioux Falls, SD", "description": "Is it cheaper to rent or buy in Sioux Falls? Compare the full cost of buying a home against renting over the years you plan to stay, and see your break-even point.", "url": "https://discoversiouxfallshomes.com/rent-vs-buy-calculator", "isPartOf": {"@type": "WebSite", "name": "Landon Farley Real Estate", "url": "https://discoversiouxfallshomes.com/"}, "author": {"@type": "Person", "name": "Landon Farley"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://discoversiouxfallshomes.com/"}, {"@type": "ListItem", "position": 2, "name": "Rent vs. Buy Calculator", "item": "https://discoversiouxfallshomes.com/rent-vs-buy-calculator"}]}</script>
@@ -54,7 +54,7 @@
       <span class="eyebrow">Rent vs. buy</span>
       <h2 style="margin-top:12px">Which costs less over time?</h2>
       <div class="divider"><i></i></div>
-      <p>Compare the full cost of buying a home against renting, including the money you get back when you sell. Change any number to match your situation.</p>
+      <p>Compare the full cost of buying a home against renting, including the equity you build and the money you get back when you sell. Change any number to match your situation.</p>
     </div>
     <div class="calc reveal" data-rvb>
       <form class="calc-inputs" novalidate onsubmit="return false">
@@ -83,10 +83,18 @@
         <span class="eyebrow">Over <span data-out="yrs">7</span> years</span>
         <div class="rvb-verdict" data-out="verdict" role="status" aria-live="polite" aria-atomic="true">&mdash;</div>
         <p class="rvb-be" data-out="be"></p>
+        <p class="rvb-eq" data-out="eqline"></p>
         <ul class="calc-rows">
           <li><span><i class="sw sw-pi"></i>Net cost of buying</span><b data-out="buy">&mdash;</b></li>
           <li><span><i class="sw sw-ins"></i>Total cost of renting</span><b data-out="rent">&mdash;</b></li>
+          <li class="eq-row"><span><i class="sw sw-eq"></i>Equity gained by owning</span><b data-out="gained">&mdash;</b></li>
         </ul>
+        <dl class="calc-facts eq-facts">
+          <div><dt>Home value at that point</dt><dd data-out="value">&mdash;</dd></div>
+          <div><dt>From the home growing in value</dt><dd data-out="apprec">&mdash;</dd></div>
+          <div><dt>From paying down the loan</dt><dd data-out="principal">&mdash;</dd></div>
+          <div><dt>Total equity (value minus what you owe)</dt><dd data-out="equity">&mdash;</dd></div>
+        </dl>
         <dl class="calc-facts">
           <div><dt>Monthly cost of owning (first year)</dt><dd data-out="own1">&mdash;</dd></div>
           <div><dt>Monthly rent (first year)</dt><dd data-out="rent1">&mdash;</dd></div>
@@ -96,13 +104,14 @@
           <dl class="calc-facts">
             <div><dt>Down payment and closing costs</dt><dd data-out="upfront">&mdash;</dd></div>
             <div><dt>Payments, taxes, insurance and upkeep</dt><dd data-out="paid">&mdash;</dd></div>
-            <div><dt>Minus cash from selling (after loan and costs)</dt><dd data-out="proceeds">&mdash;</dd></div>
+            <div><dt>Minus cash from selling (your equity, after selling costs)</dt><dd data-out="proceeds">&mdash;</dd></div>
+            <div><dt>Selling costs taken from your equity</dt><dd data-out="sellcost">&mdash;</dd></div>
             <div><dt>Plus growth you could have earned on the upfront cash</dt><dd data-out="opp">&mdash;</dd></div>
           </dl>
         </details>
         <div class="rvb-table-wrap"><table class="rvb-table">
           <caption>Buying compared with renting, by years stayed</caption>
-          <thead><tr><th scope="col">Years</th><th scope="col">Buy</th><th scope="col">Rent</th><th scope="col">Cheaper</th></tr></thead>
+          <thead><tr><th scope="col">Years</th><th scope="col">Equity gained</th><th scope="col">Buy</th><th scope="col">Rent</th><th scope="col">Cheaper</th></tr></thead>
           <tbody data-out="rows"></tbody>
         </table></div>
         <a class="btn" href="/lets-talk">Talk to Landon About Buying</a>
@@ -121,6 +130,7 @@
     </div>
     <div class="article reveal" style="max-width:760px;margin:0 auto">
       <p><strong>Buying:</strong> your down payment and closing costs, then every year&rsquo;s loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%). When you sell, the calculator subtracts what you still owe and your selling costs, and counts what&rsquo;s left as money back in your pocket. It also adds the growth you could have earned if you had kept your upfront cash in savings instead.</p>
+      <p><strong>Equity gained:</strong> what owning adds to your net worth. It&rsquo;s the home&rsquo;s value minus what you still owe, minus the down payment you put in. It grows two ways: the home rising in value, and each payment paying down the loan. Your equity, less selling costs, is the cash back that lowers the net cost of buying.</p>
       <p><strong>Renting:</strong> your total rent over the same years, with the yearly increase you choose.</p>
       <p><strong>Break-even:</strong> the first year when buying costs less than renting, and stays that way. A short stay usually favors renting, because closing and selling costs take years to pay back.</p>
       <p><strong>What it leaves out:</strong> tax deductions, what you would do with any monthly savings if one option is cheaper, and the things money can&rsquo;t measure, like stability, freedom to remodel, or flexibility to move.</p>
@@ -218,6 +228,6 @@ window.LISTINGS = [
 ];
 </script>
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
-<script src="script.js?v=20261214c"></script>
+<script src="script.js?v=20261216u"></script>
 </body>
 </html>

@@ -244,9 +244,13 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
         cumRent += rent0 * Math.pow(1 + rg, y);
         if (m % 12 === 0) {
           var yr = m / 12;
-          var proceeds = price * Math.pow(1 + ap, yr) * (1 - sell) - bal;
+          var valYr = price * Math.pow(1 + ap, yr);
+          var equity = valYr - bal, sellCost = valYr * sell;
+          var proceeds = equity - sellCost;
           var opp = upfront * (Math.pow(1 + ret, yr) - 1);
-          rows.push({ yr: yr, buy: upfront + cumBuy - proceeds + opp, rent: cumRent, upfront: upfront, paid: cumBuy, proceeds: proceeds, opp: opp });
+          var down = price * dpct / 100;
+          rows.push({ yr: yr, buy: upfront + cumBuy - proceeds + opp, rent: cumRent, upfront: upfront, paid: cumBuy, proceeds: proceeds, opp: opp,
+            value: valYr, equity: equity, gained: equity - down, principal: loan - bal, apprec: valYr - price, sellCost: sellCost });
         }
       }
       return { price: price, rows: rows, own1: own1, rent1: rent0 };
@@ -257,7 +261,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var mdl = model();
       out('yrs').textContent = yrs;
       if (mdl.price <= 0) {
-        ['buy', 'rent', 'own1', 'rent1', 'upfront', 'paid', 'proceeds', 'opp'].forEach(function (k) { out(k).textContent = '—'; });
+        ['buy', 'rent', 'own1', 'rent1', 'upfront', 'paid', 'proceeds', 'opp', 'equity', 'gained', 'value', 'principal', 'apprec', 'sellcost', 'eqline'].forEach(function (k) { out(k).textContent = '—'; });
         out('verdict').textContent = 'Enter a home price to compare.';
         out('be').textContent = ''; out('rows').innerHTML = '';
         return;
@@ -271,6 +275,13 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       out('paid').textContent = money(r.paid);
       out('proceeds').textContent = money(r.proceeds);
       out('opp').textContent = money(r.opp);
+      out('equity').textContent = money(r.equity);
+      out('gained').textContent = money(r.gained);
+      out('value').textContent = money(r.value);
+      out('principal').textContent = money(r.principal);
+      out('apprec').textContent = money(r.apprec);
+      out('sellcost').textContent = money(r.sellCost);
+      out('eqline').textContent = 'Owning builds about ' + money(r.gained) + ' in equity over ' + yrs + (yrs === 1 ? ' year' : ' years') + ', on top of your down payment.';
       var diff = r.rent - r.buy, base = Math.max(r.rent, 1);
       if (Math.abs(diff) < base * 0.01) out('verdict').textContent = 'About even over ' + yrs + ' years';
       else if (diff > 0) out('verdict').textContent = 'Buying costs about ' + money(diff) + ' less';
@@ -283,7 +294,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
 
       out('rows').innerHTML = [1, 3, 5, 7, 10, 15, 30].map(function (y) {
         var x = mdl.rows[y - 1], buyWins = x.buy < x.rent;
-        return '<tr><td>' + y + '</td><td>' + money(x.buy) + '</td><td>' + money(x.rent) + '</td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
+        return '<tr><td>' + y + '</td><td>' + money(x.gained) + '</td><td>' + money(x.buy) + '</td><td>' + money(x.rent) + '</td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
       }).join('');
     }
 
