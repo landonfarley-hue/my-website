@@ -852,3 +852,11 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .rvb-math li{align-items:flex-start}
 .rvb-math .total-row{font-weight:600;color:var(--navy)}
 .rvb-math .total-row b{font-size:1.15rem}
+
+.mini-cta{padding:36px 0}
+.mini-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px;max-width:1080px;border:1px solid var(--sand);border-radius:8px;padding:26px 32px;background:#fff}
+.mini-cta h2{font-size:clamp(1.2rem,1.8vw,1.45rem);margin-top:4px}
+.mini-cta p{margin-top:4px;font-size:1rem;line-height:1.5;color:var(--ink-soft);max-width:60ch}
+.mini-cta .eyebrow{font-size:.75rem}
+.mini-cta .btn{font-size:.9375rem;padding:11px 22px;white-space:nowrap;flex:none}
+@media(max-width:720px){.mini-cta .wrap{flex-direction:column;align-items:flex-start;gap:16px;margin:0 16px;padding:22px}}
