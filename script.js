@@ -223,7 +223,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var price = num(f('price')), dpct = Math.min(num(f('downpct')), 100);
       var rate = num(f('rate')) / 1200, term = parseInt(f('term').value, 10) || 30, n = term * 12;
       var tax = num(f('tax')), ins = num(f('ins')), maint = num(f('maint')) / 100;
-      var closing = price * num(f('closing')) / 100, sell = num(f('sell')) / 100;
+      
       var rent0 = num(f('rent')), rg = num(f('rentgrow')) / 100, ap = num(f('apprec')) / 100;
       var down = price * dpct / 100, loan = price - down;
       var pi = loan === 0 ? 0 : (rate === 0 ? loan / n : loan * rate / (1 - Math.pow(1 + rate, -n)));
@@ -237,12 +237,12 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
         cumOwn += own; cumRent += rent0 * Math.pow(1 + rg, y);
         if (m % 12 === 0) {
           var yr = m / 12, valYr = price * Math.pow(1 + ap, yr), equity = valYr - bal;
-          var cost = cumOwn + closing, gained = equity - down;
+          var cost = cumOwn, gained = equity - down;
           rows.push({ yr: yr, monthly: cumOwn, cost: cost, gained: gained, net: cost - gained, rent: cumRent, value: valYr, equity: equity,
-            principal: loan - bal, apprec: valYr - price, sellCost: valYr * sell });
+            principal: loan - bal, apprec: valYr - price });
         }
       }
-      return { price: price, rows: rows, own1: own1, down: down, closing: closing };
+      return { price: price, rows: rows, own1: own1, down: down };
     }
 
     function calc() {
@@ -250,15 +250,12 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var mdl = model();
       ['yrs', 'yrs2', 'yrs3'].forEach(function (k) { set(k, yrs); });
       if (mdl.price <= 0) {
-        ['down', 'closing', 'closing2', 'cash', 'monthlytotal', 'mown', 'meq', 'mreal', 'mrent', 'paidall', 'gained', 'buy', 'rent', 'value', 'apprec', 'principal', 'equity', 'own1'].forEach(function (k) { set(k, '—'); });
-        set('verdict', 'Enter a home price to compare.'); set('be', ''); set('sellnote', ''); out('rows').innerHTML = '';
+        ['down', 'monthlytotal', 'mown', 'meq', 'mreal', 'mrent', 'paidall', 'gained', 'buy', 'rent', 'value', 'apprec', 'principal', 'equity', 'own1'].forEach(function (k) { set(k, '—'); });
+        set('verdict', 'Enter a home price to compare.'); set('be', ''); out('rows').innerHTML = '';
         return;
       }
       var r = mdl.rows[yrs - 1];
       set('down', money(mdl.down));
-      set('closing', money(mdl.closing));
-      set('closing2', money(mdl.closing));
-      set('cash', money(mdl.down + mdl.closing));
       set('monthlytotal', money(r.monthly));
       set('mown', money(r.monthly / months));
       set('meq', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained) / months));
@@ -278,10 +275,9 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
 
       var lastWorse = 0;
       mdl.rows.forEach(function (x) { if (x.net >= x.rent) lastWorse = x.yr; });
-      set('be', (diff !== 0 ? 'That\u2019s about ' + money(Math.abs(diffMo)) + ' a month, counting closing costs. ' : '') +
+      set('be', (diff !== 0 ? 'That\u2019s about ' + money(Math.abs(diffMo)) + ' a month. ' : '') +
         (lastWorse >= 30 ? 'With these numbers, buying does not catch up with renting within 30 years.'
           : (lastWorse === 0 ? 'Buying costs less than renting from the first year.' : 'Buying starts costing less than renting in year ' + (lastWorse + 1) + '.')));
-      set('sellnote', r.sellCost > 0 ? 'If you sell after ' + yrs + (yrs === 1 ? ' year' : ' years') + ', agent and closing costs of about ' + money(r.sellCost) + ' come out of your equity, about ' + money(r.sellCost / months) + ' a month. That isn\u2019t in the numbers above.' : '');
 
       out('rows').innerHTML = [1, 3, 5, 7, 10, 15, 30].map(function (y) {
         var x = mdl.rows[y - 1], mo = y * 12;

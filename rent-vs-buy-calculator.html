@@ -63,8 +63,6 @@
           <div><label for="r-tax">Property tax ($ per year)</label><input id="r-tax" name="tax" type="number" inputmode="decimal" min="0" step="50" value="4200"></div>
           <div><label for="r-ins">Home insurance ($ per year)</label><input id="r-ins" name="ins" type="number" inputmode="decimal" min="0" step="50" value="1800"></div>
           <div><label for="r-maint">Upkeep (% of value per year)</label><input id="r-maint" name="maint" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="1"></div>
-          <div><label for="r-closing">Closing costs when buying (%)</label><input id="r-closing" name="closing" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="3"></div>
-          <div><label for="r-sell">Costs if you sell (%)</label><input id="r-sell" name="sell" type="number" inputmode="decimal" min="0" max="15" step="0.25" value="6"></div>
           <p class="calc-group full">If you rent</p>
           <div><label for="r-rent">Monthly rent ($)</label><input id="r-rent" name="rent" type="number" inputmode="decimal" min="0" step="25" value="1800"></div>
           <div><label for="r-rentgrow">Rent increase (% per year)</label><input id="r-rentgrow" name="rentgrow" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="3"></div>
@@ -78,28 +76,24 @@
         <span class="eyebrow">Over <span data-out="yrs">7</span> years</span>
         <div class="rvb-verdict" data-out="verdict" role="status" aria-live="polite" aria-atomic="true">&mdash;</div>
         <p class="rvb-be" data-out="be"></p>
-        <p class="rvb-sub">Upfront costs, at closing</p>
+        <p class="rvb-sub">Upfront</p>
         <ul class="calc-rows rvb-math">
-          <li><span>Down payment<small>Stays yours as equity in the home</small></span><b data-out="down">&mdash;</b></li>
-          <li><span>Closing costs<small>Lender, title and other fees when you buy</small></span><b data-out="closing">&mdash;</b></li>
-          <li class="total-row"><span>Cash needed to buy</span><b data-out="cash">&mdash;</b></li>
+          <li class="total-row"><span>Down payment<small>Paid once when you buy, and it stays yours as equity</small></span><b data-out="down">&mdash;</b></li>
         </ul>
         <p class="rvb-sub">Monthly costs, averaged over <span data-out="yrs2">7</span> years</p>
         <ul class="calc-rows rvb-math">
-          <li><span>Monthly cost to own<small>Loan payment, taxes, insurance and upkeep</small></span><b data-out="mown">&mdash;</b></li>
+          <li><span>Monthly cost to own<small>Principal and interest, property tax, insurance, PMI under 20% equity, and 1% upkeep</small></span><b data-out="mown">&mdash;</b></li>
           <li class="eq-row"><span>Minus equity you build each month<small>Loan paid down plus home value growth</small></span><b data-out="meq">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-pi"></i>Actual monthly cost of owning</span><b data-out="mreal">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-ins"></i>Monthly rent</span><b data-out="mrent">&mdash;</b></li>
         </ul>
         <p class="rvb-sub">Total over <span data-out="yrs3">7</span> years</p>
         <ul class="calc-rows rvb-math">
-          <li><span>Closing costs</span><b data-out="closing2">&mdash;</b></li>
-          <li><span>Monthly costs to own</span><b data-out="monthlytotal">&mdash;</b></li>
+          <li><span>Total monthly costs to own</span><b data-out="monthlytotal">&mdash;</b></li>
           <li class="eq-row"><span>Minus equity you build</span><b data-out="gained">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-pi"></i>Actual cost of buying</span><b data-out="buy">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-ins"></i>Total rent</span><b data-out="rent">&mdash;</b></li>
         </ul>
-        <p class="rvb-note" data-out="sellnote"></p>
         <details class="rvb-details">
           <summary>See the equity details</summary>
           <dl class="calc-facts">
@@ -130,12 +124,11 @@
       <div class="divider"><i></i></div>
     </div>
     <div class="article reveal" style="max-width:760px;margin:0 auto">
-      <p><strong>Upfront costs:</strong> your down payment and closing costs, paid once when you buy. Closing costs are counted in the total over the years you stay.</p>
-      <p><strong>Monthly cost to own:</strong> your loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%). Your down payment isn&rsquo;t counted as a cost, because it stays yours as equity.</p>
+      <p><strong>Down payment:</strong> paid once when you buy. It isn&rsquo;t counted as a cost, because it stays yours as equity. Closing costs and the costs of selling later are left out, so the comparison is just the regular monthly payment against rent.</p>
+      <p><strong>Monthly cost to own:</strong> your loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%).</p>
       <p><strong>Minus equity:</strong> part of what you pay comes back to you. Each payment pays down the loan, and the home usually grows in value. For example, if owning costs $3,500 a month and you build $1,300 a month in equity, your actual cost is $2,200 a month. If rent is $2,300, buying comes out ahead.</p>
       <p><strong>Renting:</strong> your rent over the same years, with the yearly increase you choose.</p>
-      <p><strong>Break-even:</strong> the first year when owning costs less than renting, after equity. Very short stays usually favor renting, because closing costs are spread over fewer months.</p>
-      <p><strong>Selling:</strong> if you sell, agent and closing costs come out of your equity. The calculator shows that amount separately so you can see it.</p>
+      <p><strong>Break-even:</strong> the first year when owning costs less than renting, after equity.</p>
       <p><strong>What it leaves out:</strong> tax deductions, what you would do with any monthly savings if one option is cheaper, and the things money can&rsquo;t measure, like stability, freedom to remodel, or flexibility to move.</p>
       <p>Thinking about buying? See <a href="/first-time-home-buyer-guide-sioux-falls">my first-time buyer guide</a>, check whether <a href="/give-me-5-down-payment-program-south-dakota">South Dakota&rsquo;s Give Me Five program</a> could help with your down payment, or use the <a href="/payment-calculator">monthly payment calculator</a>.</p>
     </div>
@@ -231,6 +224,6 @@ window.LISTINGS = [
 ];
 </script>
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
-<script src="script.js?v=20261216zc"></script>
+<script src="script.js?v=20261216zd"></script>
 </body>
 </html>
