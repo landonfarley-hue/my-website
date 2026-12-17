@@ -78,16 +78,23 @@
         <span class="eyebrow">Over <span data-out="yrs">7</span> years</span>
         <div class="rvb-verdict" data-out="verdict" role="status" aria-live="polite" aria-atomic="true">&mdash;</div>
         <p class="rvb-be" data-out="be"></p>
-        <p class="rvb-sub">Per month, averaged over <span data-out="yrs2">7</span> years</p>
+        <p class="rvb-sub">Upfront costs, at closing</p>
         <ul class="calc-rows rvb-math">
-          <li><span>Monthly cost to own<small>Loan payment, taxes, insurance, upkeep and closing costs</small></span><b data-out="mown">&mdash;</b></li>
+          <li><span>Down payment<small>Stays yours as equity in the home</small></span><b data-out="down">&mdash;</b></li>
+          <li><span>Closing costs<small>Lender, title and other fees when you buy</small></span><b data-out="closing">&mdash;</b></li>
+          <li class="total-row"><span>Cash needed to buy</span><b data-out="cash">&mdash;</b></li>
+        </ul>
+        <p class="rvb-sub">Monthly costs, averaged over <span data-out="yrs2">7</span> years</p>
+        <ul class="calc-rows rvb-math">
+          <li><span>Monthly cost to own<small>Loan payment, taxes, insurance and upkeep</small></span><b data-out="mown">&mdash;</b></li>
           <li class="eq-row"><span>Minus equity you build each month<small>Loan paid down plus home value growth</small></span><b data-out="meq">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-pi"></i>Actual monthly cost of owning</span><b data-out="mreal">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-ins"></i>Monthly rent</span><b data-out="mrent">&mdash;</b></li>
         </ul>
         <p class="rvb-sub">Total over <span data-out="yrs3">7</span> years</p>
         <ul class="calc-rows rvb-math">
-          <li><span>Total cost to own</span><b data-out="paidall">&mdash;</b></li>
+          <li><span>Closing costs</span><b data-out="closing2">&mdash;</b></li>
+          <li><span>Monthly costs to own</span><b data-out="monthlytotal">&mdash;</b></li>
           <li class="eq-row"><span>Minus equity you build</span><b data-out="gained">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-pi"></i>Actual cost of buying</span><b data-out="buy">&mdash;</b></li>
           <li class="total-row"><span><i class="sw sw-ins"></i>Total rent</span><b data-out="rent">&mdash;</b></li>
@@ -123,7 +130,8 @@
       <div class="divider"><i></i></div>
     </div>
     <div class="article reveal" style="max-width:760px;margin:0 auto">
-      <p><strong>Monthly cost to own:</strong> your loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%), with your closing costs spread across the years you stay. Your down payment isn&rsquo;t counted as a cost, because it stays yours as equity.</p>
+      <p><strong>Upfront costs:</strong> your down payment and closing costs, paid once when you buy. Closing costs are counted in the total over the years you stay.</p>
+      <p><strong>Monthly cost to own:</strong> your loan payment, property tax, insurance and upkeep (plus mortgage insurance if you put down less than 20%). Your down payment isn&rsquo;t counted as a cost, because it stays yours as equity.</p>
       <p><strong>Minus equity:</strong> part of what you pay comes back to you. Each payment pays down the loan, and the home usually grows in value. For example, if owning costs $3,500 a month and you build $1,300 a month in equity, your actual cost is $2,200 a month. If rent is $2,300, buying comes out ahead.</p>
       <p><strong>Renting:</strong> your rent over the same years, with the yearly increase you choose.</p>
       <p><strong>Break-even:</strong> the first year when owning costs less than renting, after equity. Very short stays usually favor renting, because closing costs are spread over fewer months.</p>
@@ -223,6 +231,6 @@ window.LISTINGS = [
 ];
 </script>
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
-<script src="script.js?v=20261216za"></script>
+<script src="script.js?v=20261216zb"></script>
 </body>
 </html>
