@@ -261,7 +261,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var mdl = model();
       out('yrs').textContent = yrs;
       if (mdl.price <= 0) {
-        ['buy', 'rent', 'own1', 'equity', 'gained', 'value', 'principal', 'apprec', 'eqline', 'paidall', 'extras', 'mown', 'meq', 'mreal', 'mrent', 'mextra', 'mall'].forEach(function (k) { out(k).textContent = '—'; });
+        ['buy', 'rent', 'own1', 'equity', 'gained', 'value', 'principal', 'apprec', 'eqline', 'paidall', 'extras', 'mown', 'meq', 'mreal', 'mrent', 'mextra', 'mall', 'onetime'].forEach(function (k) { out(k).textContent = '—'; });
         out('verdict').textContent = 'Enter a home price to compare.';
         out('be').textContent = ''; out('rows').innerHTML = '';
         return;
@@ -271,6 +271,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       var extras = r.sellCost + r.opp;
       var set = function (k, v) { out(k).textContent = v; };
       set('yrs2', yrs);
+      set('yrs3', yrs);
       set('paidall', money(paidAll));
       set('gained', (r.gained >= 0 ? '-' : '+') + money(Math.abs(r.gained)));
       set('extras', '+' + money(extras));
@@ -287,6 +288,8 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
       set('value', money(r.value));
       set('principal', money(r.principal));
       set('apprec', money(r.apprec));
+      var r1 = mdl.rows[0];
+      set('onetime', 'Short stays cost more per month. About ' + money(closingCost + r1.sellCost) + ' in closing and selling costs is paid once, however long you stay, so a 1-year stay spreads it over 12 months and a ' + yrs + '-year stay spreads it over ' + months + '.');
       set('eqline', 'You build about ' + money(r.gained) + ' in equity over ' + yrs + (yrs === 1 ? ' year' : ' years') + ', about ' + money(r.gained / months) + ' a month.');
       var diff = r.rent - r.buy, base = Math.max(r.rent, 1);
       if (Math.abs(diff) < base * 0.01) out('verdict').textContent = 'About even over ' + yrs + ' years';
@@ -300,7 +303,8 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
 
       out('rows').innerHTML = [1, 3, 5, 7, 10, 15, 30].map(function (y) {
         var x = mdl.rows[y - 1], buyWins = x.buy < x.rent;
-        return '<tr><td>' + y + '</td><td>' + money(x.buy + x.gained) + '</td><td class="eq">-' + money(x.gained) + '</td><td class="net">' + money(x.buy) + '</td><td>' + money(x.rent) + '</td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
+        var mo = y * 12;
+        return '<tr><td>' + y + '</td><td>' + money(x.buy + x.gained) + '</td><td class="eq">-' + money(x.gained) + '</td><td class="net">' + money(x.buy) + '<small>' + money(x.buy / mo) + '/mo</small></td><td>' + money(x.rent) + '<small>' + money(x.rent / mo) + '/mo</small></td><td class="win">' + (buyWins ? 'Buy' : 'Rent') + '</td></tr>';
       }).join('');
     }
 

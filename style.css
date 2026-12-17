@@ -865,3 +865,6 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .rvb-table td.net{font-weight:600;color:var(--navy)}
 .rvb-table th,.rvb-table td{padding-left:6px;padding-right:6px}
 .rvb-table{font-size:.86rem}
+
+.rvb-table td small{display:block;font-size:.75rem;font-weight:400;color:var(--ink-soft);margin-top:2px}
+.rvb-note{font-size:.85rem;color:var(--ink-soft);margin-top:10px;line-height:1.5}
