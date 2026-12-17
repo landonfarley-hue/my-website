@@ -771,3 +771,19 @@ body.idx-noscroll{overflow:hidden}
 .blog-grid>.post-card:first-child .tag::before{content:"Newest \00B7  "}
 @media(max-width:820px){.blog-grid>.post-card:first-child{grid-template-columns:1fr}.blog-grid>.post-card:first-child .ph{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--gold);border-radius:8px 8px 0 0}.blog-grid>.post-card:first-child .body{padding:26px 24px 30px}}
 .post-card .ph{border-radius:8px 8px 0 0}
+
+/* ===== Email sign-up: compact (about 65% of the original size) ===== */
+#subscribe{padding:56px 0}
+#subscribe .subscribe{max-width:700px;margin:0 auto;gap:31px}
+#subscribe h2{font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.2;margin-top:8px!important}
+#subscribe .eyebrow{font-size:.6rem}
+#subscribe .sub-copy p{font-size:.86rem;line-height:1.6;margin-top:10px}
+#subscribe .form{padding:26px 22px}
+#subscribe .form .row{gap:12px}
+#subscribe label{font-size:.6rem;margin:10px 0 5px}
+#subscribe .form .row label{margin-top:0}
+#subscribe input:not(.hp),#subscribe select{padding:8px 10px;font-size:.82rem}
+#subscribe .form .btn{margin-top:16px;padding:11px 22px;font-size:.66rem}
+#subscribe .note{font-size:.72rem;line-height:1.45}
+@media(max-width:860px){#subscribe .subscribe{max-width:460px}}
+@media(max-width:620px){#subscribe{padding:48px 0}#subscribe .form{padding:22px 18px}#subscribe input:not(.hp),#subscribe select{font-size:16px}}
