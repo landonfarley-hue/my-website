@@ -222,7 +222,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
     function model() {
       var price = num(f('price')), dpct = Math.min(num(f('downpct')), 100);
       var rate = num(f('rate')) / 1200, term = parseInt(f('term').value, 10) || 30, n = term * 12;
-      var taxr = num(f('tax')) / 100, ins = num(f('ins')), maint = num(f('maint')) / 100;
+      var tax = num(f('tax')), ins = num(f('ins')), maint = num(f('maint')) / 100;
       var closing = price * num(f('closing')) / 100, sell = num(f('sell')) / 100;
       var rent0 = num(f('rent')), rg = num(f('rentgrow')) / 100, ap = num(f('apprec')) / 100;
       var down = price * dpct / 100, loan = price - down;
@@ -232,7 +232,7 @@ var WEB3FORMS_KEY = "54ef5727-9d0a-4a08-8fc3-3c4fa1a31e29";
         var y = Math.floor((m - 1) / 12), val = price * Math.pow(1 + ap, y);
         var pmi = (pmiOn && bal > price * 0.8) ? loan * 0.005 / 12 : 0, pay = 0;
         if (m <= n) { var intr = bal * rate, prin = Math.min(pi - intr, bal); bal = Math.max(bal - prin, 0); pay = pi; }
-        var own = pay + pmi + val * taxr / 12 + ins / 12 * Math.pow(1 + ap, y) + val * maint / 12;
+        var own = pay + pmi + tax / 12 * Math.pow(1 + ap, y) + ins / 12 * Math.pow(1 + ap, y) + val * maint / 12;
         if (m === 1) own1 = own;
         cumOwn += own; cumRent += rent0 * Math.pow(1 + rg, y);
         if (m % 12 === 0) {
