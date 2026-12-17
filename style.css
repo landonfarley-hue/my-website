@@ -802,3 +802,29 @@ body.idx-noscroll{overflow:hidden}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .chip{display:inline-block;padding:10px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--ink);font-size:.9rem;background:#fff}
 .chip:hover{background:var(--cream)}
+
+
+/* ===== Compass-style type: Newsreader (serif) + Figtree (sans), Compass sizes ===== */
+:root{--serif-display:'Newsreader',Georgia,serif;--serif-body:'Figtree',system-ui,sans-serif;--sans:'Figtree',system-ui,sans-serif}
+body{font-family:var(--sans);font-size:1.125rem;line-height:1.55;font-weight:400}
+h1,.page-hero h1,.article-head h1{font-family:var(--serif-display);font-size:clamp(2.25rem,4.2vw,3rem);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2,.article h2,.vp-sec h2,.vp-card h2{font-family:var(--sans);font-size:clamp(1.6rem,2.8vw,2rem);font-weight:500;line-height:1.2;letter-spacing:-.005em}
+h3,.card h3,.post-card h3,.news h3{font-family:var(--sans);font-size:1.5rem;font-weight:500;line-height:1.25;letter-spacing:0}
+.card h3,.post-card h3,.news h3,.faq-item summary,.facts h3{font-size:1.25rem}
+.blog-grid>.post-card:first-child h3{font-family:var(--serif-display);font-weight:400;font-size:clamp(1.75rem,2.8vw,2.25rem)}
+.lede,.sec-head p,.page-hero p{font-size:1.25rem;line-height:1.5}
+.article p,.article li,.rich p,.rich li{font-size:1.125rem;line-height:1.6}
+.eyebrow{font-family:var(--sans);font-size:.8125rem;letter-spacing:.14em;font-weight:600}
+.nav a,.nav .sub-btn,.nav .phone a{font-family:var(--sans);font-size:1rem;letter-spacing:0;font-weight:500}
+.nav .cta{font-size:1rem;letter-spacing:0;padding:10px 20px}
+.btn{font-family:var(--sans);font-size:1rem;letter-spacing:0;text-transform:none;font-weight:500;padding:14px 28px}
+.card .more,.post-card .more{font-size:.9375rem;letter-spacing:0;text-transform:none;font-weight:500}
+.post-card .tag,.pill,.news .date,.listing .meta,.stat span,.foot h4{font-size:.8125rem;letter-spacing:.12em}
+label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink)}
+.stat b{font-family:var(--serif-display);font-weight:400}
+.legal{font-size:.75rem;letter-spacing:.04em}
+#subscribe label{font-size:.8125rem;margin:10px 0 5px}
+#subscribe .form .row label{margin-top:0}
+#subscribe h2{font-size:clamp(1.4rem,2.2vw,1.75rem)}
+#subscribe .form .btn{font-size:.9375rem;padding:11px 22px}
+@media(max-width:620px){body{font-size:1.0625rem}.lede,.sec-head p,.page-hero p{font-size:1.125rem}}
