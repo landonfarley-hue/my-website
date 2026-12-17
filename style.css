@@ -846,3 +846,9 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .sw-eq{background:#2E6B4F}
 .calc-rows .eq-row b{color:#2E6B4F}
 .eq-facts{margin-top:4px}
+
+.rvb-sub{margin:18px 0 2px;font-family:var(--sans);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.rvb-math li span small{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:2px;line-height:1.35}
+.rvb-math li{align-items:flex-start}
+.rvb-math .total-row{font-weight:600;color:var(--navy)}
+.rvb-math .total-row b{font-size:1.15rem}
