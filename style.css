@@ -1049,3 +1049,4 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 
 .post-card[hidden]{display:none!important}
 .blog-more-wrap{margin-top:32px}
+.news li[hidden]{display:none!important}
