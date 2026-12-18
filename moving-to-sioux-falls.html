@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261218e">
+<link rel="stylesheet" href="style.css?v=20261218h">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://discoversiouxfallshomes.com/"}, {"@type": "ListItem", "position": 2, "name": "Moving to Sioux Falls", "item": "https://discoversiouxfallshomes.com/moving-to-sioux-falls"}]}</script>
 </head>
@@ -83,20 +83,73 @@
   </div>
 </section>
 
-<section class="tint">
+<section class="areas" id="at-a-glance">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Sioux Falls at a glance</span>
-      <h2 style="margin-top:12px">What to know before you move</h2>
-      <div class="divider"><i></i></div>
-    </div>
-    <div class="grid g3">
-      <div class="card static reveal"><h3>Housing</h3><p>The median sale price averaged about $339,000 in the first half of 2026, with fewer homes for sale than a year earlier. <a href="/sioux-falls-housing-market-fall-2026" style="color:var(--gold-deep)">See my market snapshot</a>.</p></div>
-      <div class="card static reveal"><h3>Jobs</h3><p>Health care leads the way: Sanford Health and Avera Health together employ more than 20,000 people here, alongside the school district, Smithfield Foods, Hy-Vee, Amazon and major banks.</p></div>
-      <div class="card static reveal"><h3>Taxes</h3><p>South Dakota has no state income tax. Property taxes vary by county and city, and owner-occupied homes get a reduced school tax rate.</p></div>
-      <div class="card static reveal"><h3>Neighborhoods</h3><p>From the walkable downtown to newer builds on the south side, every part of town has its own feel. <a href="/moving-to-sioux-falls-neighborhood-guide" style="color:var(--gold-deep)">Read the neighborhood guide</a>.</p></div>
-      <div class="card static reveal"><h3>Nearby Towns</h3><p>Brandon, Harrisburg, Tea and Lennox offer a small-town feel within an easy drive. Tea grew about 52% from 2020 to 2025.</p></div>
-      <div class="card static reveal"><h3>Getting Around</h3><p>Sioux Falls sits where I-29 and I-90 meet, and Sioux Falls Regional Airport (FSD) is just north of downtown.</p></div>
+    <div class="areas-ui">
+      <div class="areas-side">
+        <div class="areas-head reveal">
+          <span class="eyebrow">Sioux Falls at a glance</span>
+          <h2>What to know before you move</h2>
+        </div>
+        <ul class="areas-list" role="tablist" aria-label="Topics"><li><button type="button" role="tab" id="gt-housing" aria-controls="gp-housing" aria-selected="true" tabindex="0">Housing<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li><li><button type="button" role="tab" id="gt-jobs" aria-controls="gp-jobs" aria-selected="false" tabindex="-1">Jobs<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li><li><button type="button" role="tab" id="gt-taxes" aria-controls="gp-taxes" aria-selected="false" tabindex="-1">Taxes<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li><li><button type="button" role="tab" id="gt-neighborhoods" aria-controls="gp-neighborhoods" aria-selected="false" tabindex="-1">Neighborhoods<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li><li><button type="button" role="tab" id="gt-nearby-towns" aria-controls="gp-nearby-towns" aria-selected="false" tabindex="-1">Nearby Towns<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li><li><button type="button" role="tab" id="gt-getting-around" aria-controls="gp-getting-around" aria-selected="false" tabindex="-1">Getting Around<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li></ul>
+      </div>
+      <div class="areas-panel">
+        <div class="ap" role="tabpanel" id="gp-housing" aria-labelledby="gt-housing">
+          <div class="ap-text">
+            <span class="eyebrow">At a glance</span>
+            <h3>Housing</h3>
+            <p>The median sale price averaged about $339,000 in the first half of 2026, with fewer homes for sale than a year earlier.</p>
+            <dl><div><dt>Median price</dt><dd>About $339,000 (first half of 2026)</dd></div><div><dt>May 2026</dt><dd>About $356,800, per RASE</dd></div><div><dt>Inventory</dt><dd>Fewer homes for sale than a year earlier</dd></div></dl>
+            <div class="ap-btns"><a class="btn" href="/sioux-falls-housing-market-fall-2026">See my market snapshot</a><a class="btn ghost" href="/listings">See Homes</a></div>
+          </div>
+          <div class="ap-stat"><b>$339K</b><span>Median sale price, first half of 2026</span></div>
+        </div><div class="ap" role="tabpanel" id="gp-jobs" aria-labelledby="gt-jobs" hidden>
+          <div class="ap-text">
+            <span class="eyebrow">At a glance</span>
+            <h3>Jobs</h3>
+            <p>Health care leads the way here, with Sanford Health and Avera Health among the largest employers, alongside strong finance, education and manufacturing jobs.</p>
+            <dl><div><dt>Leading field</dt><dd>Health care</dd></div><div><dt>Health systems</dt><dd>Sanford Health and Avera Health</dd></div><div><dt>Also major</dt><dd>The school district, Smithfield Foods, Hy-Vee, Amazon and major banks</dd></div></dl>
+            <div class="ap-btns"><a class="btn" href="/lets-talk">Let&rsquo;s Talk</a><a class="btn ghost" href="downloads/welcome-to-sioux-falls-guide.pdf?v=2" download>Download the Packet</a></div>
+          </div>
+          <div class="ap-stat"><b>20,000+</b><span>People employed by Sanford Health and Avera Health together</span></div>
+        </div><div class="ap" role="tabpanel" id="gp-taxes" aria-labelledby="gt-taxes" hidden>
+          <div class="ap-text">
+            <span class="eyebrow">At a glance</span>
+            <h3>Taxes</h3>
+            <p>South Dakota has no state income tax, so more of your paycheck stays with you. Property taxes are where the real differences are.</p>
+            <dl><div><dt>Income tax</dt><dd>None at the state level</dd></div><div><dt>Property tax</dt><dd>Varies by county and city</dd></div><div><dt>Owner-occupied</dt><dd>Reduced school tax rate</dd></div></dl>
+            <div class="ap-btns"><a class="btn" href="/payment-calculator">Payment Calculator</a><a class="btn ghost" href="/rent-vs-buy-calculator">Rent vs. Buy</a></div>
+          </div>
+          <div class="ap-stat"><b>0%</b><span>State income tax in South Dakota</span></div>
+        </div><div class="ap" role="tabpanel" id="gp-neighborhoods" aria-labelledby="gt-neighborhoods" hidden>
+          <div class="ap-text">
+            <span class="eyebrow">At a glance</span>
+            <h3>Neighborhoods</h3>
+            <p>From the walkable downtown to newer builds on the south side, every part of town has its own feel.</p>
+            <dl><div><dt>Downtown</dt><dd>Walkable, with the Steel District along the river</dd></div><div><dt>Newer builds</dt><dd>The south side</dd></div><div><dt>In the guide</dt><dd>East, West, South, North, Downtown and Central</dd></div></dl>
+            <div class="ap-btns"><a class="btn" href="/moving-to-sioux-falls-neighborhood-guide">Read the Guide</a><a class="btn ghost" href="/listings">See Homes</a></div>
+          </div>
+          <div class="ap-stat"><b>6</b><span>Parts of town covered in my neighborhood guide</span></div>
+        </div><div class="ap" role="tabpanel" id="gp-nearby-towns" aria-labelledby="gt-nearby-towns" hidden>
+          <div class="ap-text">
+            <span class="eyebrow">At a glance</span>
+            <h3>Nearby Towns</h3>
+            <p>Brandon, Harrisburg, Tea and Lennox offer a small-town feel within an easy drive of the city.</p>
+            <dl><div><dt>Towns</dt><dd>Brandon, Harrisburg, Tea, Lennox and more</dd></div><div><dt>Feel</dt><dd>Small-town, with an easy drive in</dd></div><div><dt>Fast growth</dt><dd>Tea grew about 52% from 2020 to 2025</dd></div></dl>
+            <div class="ap-btns"><a class="btn" href="/community#towns">Explore the Towns</a><a class="btn ghost" href="/listings">See Homes</a></div>
+          </div>
+          <div class="ap-stat"><b>52%</b><span>Tea&rsquo;s growth from 2020 to 2025</span></div>
+        </div><div class="ap" role="tabpanel" id="gp-getting-around" aria-labelledby="gt-getting-around" hidden>
+          <div class="ap-text">
+            <span class="eyebrow">At a glance</span>
+            <h3>Getting Around</h3>
+            <p>Sioux Falls sits where I-29 and I-90 meet, and Sioux Falls Regional Airport (FSD) is just north of downtown.</p>
+            <dl><div><dt>Interstates</dt><dd>I-29 and I-90</dd></div><div><dt>Airport</dt><dd>Sioux Falls Regional (FSD)</dd></div><div><dt>Airport location</dt><dd>Just north of downtown</dd></div></dl>
+            <div class="ap-btns"><a class="btn" href="/lets-talk">Let&rsquo;s Talk</a><a class="btn ghost" href="downloads/welcome-to-sioux-falls-guide.pdf?v=2" download>Download the Packet</a></div>
+          </div>
+          <div class="ap-stat"><b class="sm">I-29 &times; I-90</b><span>Two interstates meet in Sioux Falls</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -198,6 +251,12 @@
 </footer>
 
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
+<script>
+(function(){[].forEach.call(document.querySelectorAll('.areas-list'),function(l){var tabs=[].slice.call(l.querySelectorAll('[role=tab]'));
+function pick(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)pick(b)});
+b.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();pick(n,true);}});});});})();
+</script>
 <script src="script.js?v=20261216zf"></script>
 </body>
 </html>
