@@ -220,7 +220,7 @@
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+16052513116">Call</a><a href="sms:+16052513116">Text</a><a href="/home-value">Home Value</a></nav>
 <script>
 (function(){var g=document.getElementById('blog-grid'),b=document.getElementById('blog-more');if(!g||!b)return;
-var SHOW=7,cards=[].slice.call(g.querySelectorAll('.post-card'));if(cards.length<=SHOW)return;
+var SHOW=4,cards=[].slice.call(g.querySelectorAll('.post-card'));if(cards.length<=SHOW)return;
 function set(open){cards.forEach(function(c,i){c.hidden=!open&&i>=SHOW;if(open)c.classList.add('in');});b.setAttribute('aria-expanded',open);b.textContent=open?'Show Fewer Articles':'View More Articles ('+(cards.length-SHOW)+')';}
 set(false);b.parentNode.hidden=false;
 b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';set(open);if(!open)g.scrollIntoView({behavior:'smooth',block:'start'});else cards[SHOW].focus({preventScroll:true});});})();
