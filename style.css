@@ -1087,3 +1087,20 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .meet .photo-frame{margin:40px 0 53px}
 @media(max-width:860px){.meet .photo-frame{margin:0}}
 .page-hero .band.solid{background:var(--navy)}
+
+/* ===== buyer & seller title bands ===== */
+.buy-hero,.sell-hero{padding:80px 0 72px}
+.bh-grid,.sh-grid{display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:center}
+.bh-art,.sh-art{width:100%;height:auto;color:#DDBF84}
+.buy-hero .hero-btns,.sell-hero .hero-btns{margin-top:30px}
+.bh-steps{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0;padding:0}
+.bh-steps li{display:flex;align-items:center;gap:10px;color:#fff;font-size:1rem}
+.bh-steps b{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#DDBF84;font-weight:500;font-size:.9rem}
+.bh-steps li+li::before{content:"";width:22px;height:1px;background:rgba(201,164,92,.6);margin-right:6px}
+.bh-key{color:#fff}
+.sell-hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy) 55%,var(--navy-2) 100%);border-bottom:0;border-top:3px solid var(--gold)}
+.sh-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sh-points span{border:1px solid rgba(221,191,132,.55);color:#F2EBDD;padding:7px 14px;border-radius:999px;font-size:.9rem}
+.sh-sold{fill:var(--gold);stroke:var(--gold)}
+.sh-soldtxt{fill:var(--navy)}
+@media(max-width:860px){.bh-grid,.sh-grid{grid-template-columns:1fr}.bh-art,.sh-art{display:none}.bh-steps li+li::before{display:none}}
