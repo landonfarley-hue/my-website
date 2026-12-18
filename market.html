@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261218c">
 
 
 
@@ -132,10 +132,9 @@
             <div><label for="l-name">First name</label><input id="l-name" name="name" autocomplete="given-name"></div>
             <div><label for="l-email">Email</label><input id="l-email" name="email" type="email" required autocomplete="email"></div>
           </div>
-          <label for="l-wants">What would you like to receive?</label>
-          <select id="l-wants" name="wants"><option>Market updates</option><option>New listings and off-market opportunities</option><option>Buyer tips and program news</option><option>All of the above</option></select>
-          <label for="l-stage">I&rsquo;m mostly&hellip;</label>
-          <select id="l-stage" name="stage"><option>Thinking about buying</option><option>Thinking about selling</option><option>Just following the market</option></select>
+          <div class="row"><div><label for="l-wants">What would you like to receive?</label>
+          <select id="l-wants" name="wants"><option>Market updates</option><option>New listings and off-market opportunities</option><option>Buyer tips and program news</option><option>All of the above</option></select></div><div><label for="l-stage">I&rsquo;m mostly&hellip;</label>
+          <select id="l-stage" name="stage"><option>Thinking about buying</option><option>Thinking about selling</option><option>Just following the market</option></select></div></div>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit">Subscribe</button>
           <p class="note">By subscribing, you agree to receive emails from Landon Farley. We never sell your information.</p>
