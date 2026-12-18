@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261218e">
+<link rel="stylesheet" href="style.css?v=20261218j">
 
 
 
@@ -118,32 +118,6 @@
     </div>
   </div>
 </section>
-<section class="tint" id="subscribe">
-  <div class="wrap">
-    <div class="subscribe">
-      <div class="sub-copy reveal">
-        <span class="eyebrow">Stay in the loop</span>
-        <h2 style="margin-top:12px">Get Sioux Falls market updates in your inbox</h2>
-        <p>Occasional, useful emails: local market numbers, new programs and rates for buyers (like South Dakota&rsquo;s down payment help), and new listings and off-market opportunities as they come up. Unsubscribe any time.</p>
-      </div>
-      <form class="form reveal" data-form data-subject="Email list signup" data-success="You&rsquo;re on the list. Thank you! Watch your inbox for updates." novalidate>
-        <div class="fields">
-          <div class="row">
-            <div><label for="l-name">First name</label><input id="l-name" name="name" autocomplete="given-name"></div>
-            <div><label for="l-email">Email</label><input id="l-email" name="email" type="email" required autocomplete="email"></div>
-          </div>
-          <div class="row"><div><label for="l-wants">What would you like to receive?</label>
-          <select id="l-wants" name="wants"><option>Market updates</option><option>New listings and off-market opportunities</option><option>Buyer tips and program news</option><option>All of the above</option></select></div><div><label for="l-stage">I&rsquo;m mostly&hellip;</label>
-          <select id="l-stage" name="stage"><option>Thinking about buying</option><option>Thinking about selling</option><option>Just following the market</option></select></div></div>
-          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Subscribe</button>
-          <p class="note">By subscribing, you agree to receive emails from Landon Farley. We never sell your information.</p>
-        </div>
-        <p class="form-status" role="status" aria-live="polite" hidden></p>
-      </form>
-    </div>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -203,6 +177,23 @@
           <li><a href="/lets-talk">Contact</a></li>
         </ul>
       </nav>
+    </div>
+    <div class="ft-signup">
+      <div class="ft-signup-copy">
+        <h4>Sioux Falls market updates</h4>
+        <p>Occasional emails with local market numbers, buyer programs and new listings. Unsubscribe any time.</p>
+      </div>
+      <form class="ft-signup-form" data-form data-subject="Email list signup" data-success="You&rsquo;re on the list. Thank you!" novalidate>
+        <div class="ft-signup-row">
+          <label class="sr-only" for="fs-name">First name</label><input id="fs-name" name="name" placeholder="First name" autocomplete="given-name">
+          <label class="sr-only" for="fs-email">Email</label><input id="fs-email" name="email" type="email" required placeholder="Email address" autocomplete="email">
+          <input type="hidden" name="signup_from" value="Website footer">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <p class="ft-signup-note">By subscribing, you agree to receive emails from Landon Farley. We never sell your information.</p>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
+      </form>
     </div>
     <div class="ft-bottom">
       <span class="ft-eho" title="Equal Housing Opportunity"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 18 20 5l16 13"/><path d="M8 15v20h24V15"/><path d="M14 21h12M14 27h12"/></svg></span>
