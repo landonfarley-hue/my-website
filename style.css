@@ -1109,3 +1109,4 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .beyond-body{max-width:680px;margin:0 auto}
 .beyond-body p{margin:0 0 18px;font-size:1.08rem;line-height:1.75;color:var(--ink)}
 .beyond-body p:last-child{margin-bottom:0}
+@media(min-width:861px){.about-intro .photo-frame{position:sticky;top:120px}}
