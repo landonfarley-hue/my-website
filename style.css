@@ -960,7 +960,7 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 @media(max-width:1000px){.ft-top{grid-template-columns:1fr 1fr 1fr}.ft-brand{grid-column:1/-1}}
 @media(max-width:560px){.ft-top{grid-template-columns:1fr 1fr;gap:32px 20px}.ft-bottom{align-items:flex-start}}
 
-/* ===== areas (homepage) ===== */
+/* ===== areas (community page town picker) ===== */
 .areas{background:#F7F3EC}
 .areas-head h2{font-family:var(--serif-display);font-weight:400;font-size:clamp(2rem,4vw,3rem);margin-top:12px;max-width:16ch}
 .areas-ui{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:48px;margin-top:40px;align-items:stretch}
