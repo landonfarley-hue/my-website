@@ -1104,3 +1104,8 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .sh-sold{fill:var(--gold);stroke:var(--gold)}
 .sh-soldtxt{fill:var(--navy)}
 @media(max-width:860px){.bh-grid,.sh-grid{grid-template-columns:1fr}.bh-art,.sh-art{display:none}.bh-steps li+li::before{display:none}}
+
+/* about: beyond real estate */
+.beyond-body{max-width:680px;margin:0 auto}
+.beyond-body p{margin:0 0 18px;font-size:1.08rem;line-height:1.75;color:var(--ink)}
+.beyond-body p:last-child{margin-bottom:0}
