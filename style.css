@@ -1083,3 +1083,6 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .split.meet{align-items:stretch}
 .meet .photo-frame img{height:100%;object-fit:cover;object-position:50% 30%}
 @media(max-width:860px){.meet .photo-frame img{height:auto}}
+/* photo runs from the heading to the end of the last paragraph (eyebrow above, button below) */
+.meet .photo-frame{margin:40px 0 53px}
+@media(max-width:860px){.meet .photo-frame{margin:0}}
