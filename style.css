@@ -1079,3 +1079,7 @@ label{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:500;col
 .ft-signup + .ft-bottom{margin-top:32px}
 @media(max-width:900px){.ft-signup{grid-template-columns:1fr;padding:24px 20px}}
 @media(max-width:560px){.ft-signup-row{flex-wrap:wrap}.ft-signup-row input:not(.hp){flex:1 1 100%}.ft-signup-row .btn{width:100%}}
+/* homepage "Meet your Sioux Falls realtor": photo runs the full height of the text beside it */
+.split.meet{align-items:stretch}
+.meet .photo-frame img{height:100%;object-fit:cover;object-position:50% 30%}
+@media(max-width:860px){.meet .photo-frame img{height:auto}}
