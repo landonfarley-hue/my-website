@@ -423,7 +423,7 @@
     function clearShapeLayer() { if (shapeLayer && map) { map.removeLayer(shapeLayer); } shapeLayer = null; }
     function drawShape(a, fit) {
       if (!map) return; clearShapeLayer();
-      shapeLayer = L.polygon(a.pts, { color: '#0A1F44', weight: 2, fillColor: '#C2A15E', fillOpacity: a.kind === 'shape' ? 0.14 : 0, dashArray: a.kind === 'view' ? '6 6' : null, interactive: false }).addTo(map);
+      shapeLayer = L.polygon(a.pts, { color: '#1B2A41', weight: 2, fillColor: '#C9A45C', fillOpacity: a.kind === 'shape' ? 0.14 : 0, dashArray: a.kind === 'view' ? '6 6' : null, interactive: false }).addTo(map);
       if (fit && a.kind === 'shape') { programmatic = true; map.fitBounds(shapeLayer.getBounds(), { padding: [20, 20] }); }
     }
     function setDrawUI(on) {
@@ -436,7 +436,7 @@
       if (!map) return;
       if (app.classList.contains('idx-maphidden')) toggleView(true);
       map.closePopup();
-      drawing = { pts: [], line: L.polyline([], { color: '#0A1F44', weight: 3, dashArray: '4 6' }).addTo(map), dots: L.layerGroup().addTo(map) };
+      drawing = { pts: [], line: L.polyline([], { color: '#1B2A41', weight: 3, dashArray: '4 6' }).addTo(map), dots: L.layerGroup().addTo(map) };
       doneBtn.disabled = true;
       setDrawUI(true);
     }
@@ -447,7 +447,7 @@
         if (first.distanceTo(here) < 20) { finishDraw(); return; }
       }
       p.push([ll.lat, ll.lng]); drawing.line.setLatLngs(p);
-      L.circleMarker(ll, { radius: p.length === 1 ? 8 : 5, color: '#0A1F44', weight: 2, fillColor: p.length === 1 ? '#C2A15E' : '#fff', fillOpacity: 1, interactive: false }).addTo(drawing.dots);
+      L.circleMarker(ll, { radius: p.length === 1 ? 8 : 5, color: '#1B2A41', weight: 2, fillColor: p.length === 1 ? '#C9A45C' : '#fff', fillOpacity: 1, interactive: false }).addTo(drawing.dots);
       doneBtn.disabled = p.length < 3;
     }
     function endDraw() { if (drawing) { map.removeLayer(drawing.line); map.removeLayer(drawing.dots); } drawing = null; setDrawUI(false); }
