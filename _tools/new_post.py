@@ -53,7 +53,7 @@ def blog_cards():
     """Existing cards on the blog page, newest first: list of (slug, html)."""
     b = rd('blog.html')
     i = b.index('blog-grid">') + len('blog-grid">')
-    j = b.index('\n    </div>\n  </div>\n</section>', i)
+    j = b.index('\n    </div>\n', i)  # end of the grid (a "View More" button may follow it)
     cards = re.findall(r'<a class="post-card reveal" href="/([^"]+)">.*?</a>', b[i:j], re.S)
     blocks = re.findall(r'(<a class="post-card reveal" href="/[^"]+">.*?</a>)', b[i:j], re.S)
     return list(zip(cards, blocks))

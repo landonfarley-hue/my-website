@@ -7,3 +7,4 @@ One line per post: date | slug | target search phrase | image used
 2026-12-15 | home-inspection-guide-sioux-falls | home inspection sioux falls | images/post-home-inspection-checklist.jpg
 2026-12-15 | sell-your-home-faster-sioux-falls | how to sell my house fast sioux falls | images/post-sold-sign.jpg
 2026-12-18 | will-mortgage-rates-go-down-in-2027-sioux-falls | will mortgage rates go down in 2027 | images/post-will-mortgage-rates-go-down-in-2027-sioux-falls.jpg (branded title graphic)
+2026-12-21 | closing-costs-in-south-dakota | closing costs in south dakota | images/post-closing-costs-in-south-dakota.jpg (branded title graphic)
