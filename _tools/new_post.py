@@ -15,9 +15,9 @@ The spec (JSON) needs:
   minutes     read time in minutes (int)
   date        "YYYY-MM-DD"
   body        article HTML (<p>, <h2>, <ul>, <ol>, internal links), no <h1>
-  image       path to an existing image in images/ (2:1, 1400x700 ideal) OR omit and set "graphic"
-  image_alt   alt text describing the image
-  graphic     optional {"eyebrow": "...", "headline": "...", "sub": "..."} to generate a branded title image
+  image       required: path to a real photo in images/ that matches the article (2:1, 1400x700 ideal).
+              Title graphics are not allowed; the script refuses a spec with "graphic".
+  image_alt   required: alt text describing what the photo shows
   faq         optional [{"q": "...", "a": "..."}] -> adds an FAQ section + FAQPage schema
   sources     optional [{"name": "...", "url": "..."}] -> adds a Sources line at the end
 
@@ -94,10 +94,10 @@ def main(spec_path):
     slug = P['slug']
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug): raise SystemExit('bad slug')
     if os.path.exists(os.path.join(ROOT, f'{slug}.html')): raise SystemExit(f'{slug}.html already exists')
-    if 'image' not in P:
-        g = P['graphic']; P['image'] = f'images/post-{slug}.jpg'
-        make_graphic(P['image'], g['eyebrow'], g['headline'], g['sub'])
-        P.setdefault('image_alt', f"Graphic reading {g['headline']}")
+    # Landon wants a real photo that matches the article on every post, never a drafted title graphic.
+    if 'graphic' in P or not P.get('image') or not P.get('image_alt'):
+        raise SystemExit('Every post needs a real photo: set "image" (a photo in images/) and "image_alt". '
+                         'Title graphics ("graphic") are not allowed.')
     if not os.path.exists(os.path.join(ROOT, P['image'].split('?')[0])): raise SystemExit('image not found: ' + P['image'])
     d = _date.fromisoformat(P['date']); pretty = d.strftime('%B %-d, %Y')
     url = f'{SITE}/{slug}'
