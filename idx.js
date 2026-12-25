@@ -39,14 +39,15 @@
     var t = [p.interiorFeatures, p.exteriorFeatures, p.lotDescription, p.foundation, p.additionalRooms, p.style].join(' ').toLowerCase();
     var yr = new Date().getFullYear();
     if (p.pool && !/none|^no$/i.test(String(p.pool))) return 'Pool';
-    if (p.yearBuilt >= yr - 1 || /new construction|brand[- ]new/.test(r)) return 'New construction';
+    // Year built only: remarks like "brand-new flooring" don't make a 1917 house new.
+    if (p.yearBuilt >= yr - 1) return 'New construction';
     if (/walk ?-?out/.test(t + ' ' + r)) return 'Walkout basement';
-    if (/fenced/.test(t)) return /partial|partly/.test(t) ? 'Partly fenced yard' : 'Fenced yard';
+    if (/\bfenced/.test(t)) return /partial|partly/.test(t) ? 'Partly fenced yard' : 'Fenced yard';
     if (p.garageSpaces >= 3) return p.garageSpaces + '-car garage';
     if (/cul[- ]de[- ]sac/.test(t + ' ' + r)) return 'Cul-de-sac';
     if (/shop|outbuilding|pole barn/.test(t)) return 'Shop / outbuilding';
     if (p.acres >= 1) return (Math.round(p.acres * 10) / 10) + ' acres';
-    if (/finished basement|finished lower level/.test(r)) return 'Finished basement';
+    if (/\bfinished (basement|lower level)/.test(r)) return 'Finished basement';
     if (p.fireplaces > 0) return 'Fireplace';
     if (/updated kitchen|new kitchen|remodeled kitchen/.test(r)) return 'Updated kitchen';
     return (l.mls && l.mls.status) || '';
@@ -58,11 +59,27 @@
     if (G5 && price && price <= G5) out.push('<span class="hc-chip g5">Give Me 5 eligible price</span>');
     return out.join('');
   }
-  function api(path, q) {
-    return fetch(BASE + path + (q ? '?' + q : ''), { headers: { Accept: 'application/json' } }).then(function (r) {
+  // One request with a time limit.
+  function apiOnce(path, q) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 20000);
+    var opt = { headers: { Accept: 'application/json' } };
+    if (ctl) opt.signal = ctl.signal;
+    return fetch(BASE + path + (q ? '?' + q : ''), opt).then(function (r) {
       if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
-      return r.json().then(function (data) { return { data: data, updated: r.headers.get('X-SimplyRETS-Last-Update'), total: r.headers.get('X-Total-Count') }; });
-    });
+      return r.json().then(function (data) { return { data: data, updated: r.headers.get('X-SimplyRETS-Last-Update'), total: r.headers.get('X-Total-Count'), more: r.headers.get('X-Has-More') }; });
+    }).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  // Up to 4 tries. onRetry runs before each new try; return false from it to stop.
+  var WAITS = [800, 2000, 4000];
+  function api(path, q, onRetry) {
+    function go(n) {
+      return apiOnce(path, q).catch(function (e) {
+        if (e.status === 400 || e.status === 404 || n >= WAITS.length || (onRetry && onRetry() === false)) throw e;
+        return new Promise(function (ok) { setTimeout(ok, WAITS[n] + Math.random() * 400); }).then(function () { return go(n + 1); });
+      });
+    }
+    return go(0);
   }
   function setDisclaimer(el, updated) {
     if (!el) return;
@@ -148,7 +165,7 @@
       if (pts.length >= 3) area = { kind: params.get('area') === 'view' ? 'view' : 'shape', pts: pts };
     }
     var center = (params.get('c') || '').split(',').map(Number);
-    var offset = 0, loaded = 0, total = null, reqId = 0, savedMode = false;
+    var offset = 0, loaded = 0, total = null, reqId = 0, searchId = 0, savedMode = false;
     var map = null, cluster = null, pinIndex = {}, shapeLayer = null, drawing = null, satellite = false, streetTiles, satTiles, userMoved = false, programmatic = false;
 
     function round(n) { return Math.round(n * 1e5) / 1e5; }
@@ -252,15 +269,19 @@
       offset = 0; loaded = 0; total = null;
       labels(); syncUrl(); updateAreaChip();
       results.innerHTML = '';
-      loadPage(true);
-      loadPins();
+      // Homes first, then map pins, so the two don't compete for the listing service.
+      var s = ++searchId; pinReq++;
+      loadPage(true).then(function () { if (s === searchId) loadPins(); });
     }
     function loadPage(first) {
       var my = ++reqId;
       var q = query(); q.set('limit', PAGE); q.set('offset', offset); q.set('count', 'true'); q.set('sort', F.sort || '-listdate');
       if (first) countEl.textContent = 'Searching…';
       moreBtn.disabled = true; results.setAttribute('aria-busy', 'true');
-      api('/properties', q.toString()).then(function (r) {
+      return api('/properties', q.toString(), function () {
+        if (my !== reqId) return false;
+        if (first) countEl.textContent = 'Still loading homes…';
+      }).then(function (r) {
         if (my !== reqId) return;
         var list = Array.isArray(r.data) ? r.data : [];
         if (r.total != null && r.total !== '') total = parseInt(r.total, 10);
@@ -273,8 +294,9 @@
         setDisclaimer(disc, r.updated);
       }).catch(function () {
         if (my !== reqId) return;
+        if (!first) { toast('Couldn’t load more homes. Please try again.'); return; }
         countEl.textContent = 'Listings couldn’t load';
-        results.innerHTML = '<div class="idx-none"><p>Listings couldn’t load right now. Please try again in a minute, or call/text (605) 251-3116.</p></div>';
+        results.innerHTML = '<div class="idx-none"><p>Listings couldn’t load right now. Please try again, or call/text (605) 251-3116.</p><p><button type="button" class="btn" data-retry>Try again</button></p></div>';
         moreBtn.hidden = true;
       }).then(function () { if (my === reqId) { moreBtn.disabled = false; results.removeAttribute('aria-busy'); } });
     }
@@ -282,6 +304,7 @@
 
     /* card interactions: photo carousel, save heart, open listing */
     results.addEventListener('click', function (e) {
+      if (e.target.closest('[data-retry]')) { if (savedMode) showSaved(); else search(); return; }
       var art = e.target.closest('.hc'); if (!art) return;
       var nav = e.target.closest('.hc-nav'), heart = e.target.closest('.hc-heart');
       if (nav) {
@@ -310,23 +333,34 @@
     /* ----- saved homes view ----- */
     function updateSavedN() { savedN.textContent = getSaved().length; }
     updateSavedN();
-    savedBtn.addEventListener('click', function () {
-      if (savedMode) { search(); return; }
-      savedMode = true; reqId++;
+    savedBtn.addEventListener('click', function () { if (savedMode) search(); else showSaved(); });
+    // Loads homes 3 at a time. Each result is a listing, null (off the market) or undefined (couldn't load).
+    function loadHomes(ids) {
+      var out = [], next = 0;
+      function worker() {
+        if (next >= ids.length) return Promise.resolve();
+        var i = next++;
+        return api('/properties/' + encodeURIComponent(ids[i])).then(function (r) { out[i] = r.data; }, function (e) { out[i] = e.status === 404 ? null : undefined; }).then(worker);
+      }
+      return Promise.all([worker(), worker(), worker()]).then(function () { return ids.map(function (_, i) { return out[i]; }); });
+    }
+    function showSaved() {
+      savedMode = true; var my = ++reqId;
       savedBtn.setAttribute('aria-pressed', 'true'); savedBtn.classList.add('on');
-      moreBtn.hidden = true; results.innerHTML = '';
+      moreBtn.hidden = true; results.innerHTML = ''; results.removeAttribute('aria-busy');
       var ids = getSaved();
       countEl.textContent = ids.length ? 'Loading saved homes…' : 'No saved homes yet';
       if (!ids.length) { results.innerHTML = '<div class="idx-none"><p>Tap the heart on any home to save it here. Saved homes stay on this device.</p></div>'; return; }
-      Promise.all(ids.slice(0, 50).map(function (id) { return api('/properties/' + encodeURIComponent(id)).then(function (r) { return r.data; }).catch(function () { return null; }); })).then(function (list) {
-        if (!savedMode) return;
-        list = list.filter(Boolean);
+      loadHomes(ids.slice(0, 50)).then(function (all) {
+        if (!savedMode || my !== reqId) return;
+        var list = all.filter(Boolean);
+        var gone = all.filter(function (x) { return x === null; }).length, failed = all.length - list.length - gone;
         countEl.textContent = list.length + ' saved ' + (list.length === 1 ? 'home' : 'homes');
-        results.innerHTML = list.map(card).join('') || '<div class="idx-none"><p>Your saved homes are no longer on the market.</p></div>';
-        var gone = Math.min(ids.length, 50) - list.length;
-        if (gone > 0) results.insertAdjacentHTML('beforeend', '<p class="idx-gone">' + gone + ' saved ' + (gone === 1 ? 'home is' : 'homes are') + ' no longer for sale.</p>');
+        results.innerHTML = list.map(card).join('') || (failed ? '' : '<div class="idx-none"><p>Your saved homes are no longer on the market.</p></div>');
+        if (gone > 0 && list.length + failed) results.insertAdjacentHTML('beforeend', '<p class="idx-gone">' + gone + ' saved ' + (gone === 1 ? 'home is' : 'homes are') + ' no longer for sale.</p>');
+        if (failed) results.insertAdjacentHTML('beforeend', '<div class="idx-none"><p>' + failed + ' saved ' + (failed === 1 ? 'home' : 'homes') + ' couldn’t load right now.</p><p><button type="button" class="btn" data-retry>Try again</button></p></div>');
       });
-    });
+    }
 
     /* ----- save search (sent to Landon through the site's contact form service) ----- */
     var modal = document.getElementById('idx-savemodal');
@@ -384,23 +418,31 @@
       map.on('click', function (e) { if (drawing) addPoint(e.latlng); });
     }
     var pinReq = 0;
+    var PINS = 500;
     function loadPins() {
       if (!map) return;
       var my = ++pinReq;
-      var q = query(); q.set('view', 'pins'); q.set('limit', '500'); q.set('sort', '-listdate');
-      api('/properties', q.toString()).then(function (r) {
-        if (my !== pinReq) return;
-        cluster.clearLayers(); pinIndex = {};
-        (Array.isArray(r.data) ? r.data : []).forEach(function (x) {
-          if (!x.lat || !x.lng || !isFinite(x.lat) || !isFinite(x.lng)) return;
-          var m = L.marker([x.lat, x.lng], { icon: pinIcon(x), title: short(x.p) });
-          var b = (x.bf || 0) + (x.bt || 0) + (x.bh || 0) * 0.5;
-          m.bindPopup('<a class="idx-pop-card" href="/listing?id=' + encodeURIComponent(x.id) + '">' + (x.ph ? '<img src="' + esc(x.ph) + '" alt="">' : '') +
-            '<b>' + money(x.p) + '</b><span>' + [x.b != null ? x.b + ' bd' : '', b ? b + ' ba' : '', x.sq ? num(x.sq) + ' sq ft' : ''].filter(Boolean).join(' · ') + '</span>' +
-            '<span>' + esc([street(x.a), x.c].filter(Boolean).join(', ')) + '</span></a>', { closeButton: false, minWidth: 200 });
-          pinIndex[x.id] = m; cluster.addLayer(m);
-        });
-      }).catch(function () {});
+      (function page(off) {
+        var q = query(); q.set('view', 'pins'); q.set('limit', String(PINS)); q.set('offset', String(off)); q.set('sort', '-listdate');
+        api('/properties', q.toString(), function () { return my === pinReq; }).then(function (r) {
+          if (my !== pinReq) return;
+          if (!off) { cluster.clearLayers(); pinIndex = {}; }
+          addPins(Array.isArray(r.data) ? r.data : []);
+          var next = off + PINS;
+          if (next < 5000 && (r.more != null ? r.more === '1' : total != null && next < total)) page(next);
+        }).catch(function () {});
+      })(0);
+    }
+    function addPins(list) {
+      cluster.addLayers(list.map(function (x) {
+        if (!x.lat || !x.lng || !isFinite(x.lat) || !isFinite(x.lng) || pinIndex[x.id]) return null;
+        var m = L.marker([x.lat, x.lng], { icon: pinIcon(x), title: short(x.p) });
+        var b = (x.bf || 0) + (x.bt || 0) + (x.bh || 0) * 0.5;
+        m.bindPopup('<a class="idx-pop-card" href="/listing?id=' + encodeURIComponent(x.id) + '">' + (x.ph ? '<img src="' + esc(x.ph) + '" alt="">' : '') +
+          '<b>' + money(x.p) + '</b><span>' + [x.b != null ? x.b + ' bd' : '', b ? b + ' ba' : '', x.sq ? num(x.sq) + ' sq ft' : ''].filter(Boolean).join(' · ') + '</span>' +
+          '<span>' + esc([street(x.a), x.c].filter(Boolean).join(', ')) + '</span></a>', { closeButton: false, minWidth: 200 });
+        pinIndex[x.id] = m; return m;
+      }).filter(Boolean));
     }
     function hilite(id) {
       if (!map) return;
@@ -559,6 +601,10 @@
         L.marker([g.lat, g.lng], { icon: L.divIcon({ className: 'idx-pin', html: '<span>' + short(l.listPrice) + '</span>', iconSize: null, iconAnchor: [28, 30] }) }).addTo(dm);
       }
       setDisclaimer(dDisc, r.updated);
-    }).catch(function () { detail.innerHTML = gone; });
+    }).catch(function (e) {
+      if (e.status === 404 || e.status === 400 || e.message === 'hidden') { detail.innerHTML = gone; return; }
+      detail.innerHTML = '<div class="empty"><h2>This home couldn’t load</h2><p>Please try again, or call/text (605) 251-3116.</p><button type="button" class="btn" id="idx-reload">Try again</button></div>';
+      document.getElementById('idx-reload').addEventListener('click', function () { location.reload(); });
+    });
   }
 })();
