@@ -8,3 +8,4 @@ One line per post: date | slug | target search phrase | image used
 2026-12-15 | sell-your-home-faster-sioux-falls | how to sell my house fast sioux falls | images/post-sold-sign.jpg
 2026-12-18 | will-mortgage-rates-go-down-in-2027-sioux-falls | will mortgage rates go down in 2027 | images/post-mortgage-rates-chart.jpg (Pexels photo)
 2026-12-21 | closing-costs-in-south-dakota | closing costs in south dakota | images/post-closing-documents-signing.jpg (Pexels photo)
+2026-12-25 | south-dakota-property-tax-relief-2027-sioux-falls | south dakota property tax relief 2027 | images/post-property-tax-house-coins.jpg (Pexels photo 4174740)
